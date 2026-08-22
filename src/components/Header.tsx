@@ -1,61 +1,62 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ARTICLES, CATS, TICKER, routeFor, type Article, type Category, type Route } from "../data/content";
-import { IconChevronR, IconClose, IconMenu, IconSearch, Logo } from "./icons";
+import { useEffect, useRef, useState } from "react";
+import {
+  ARTICLES,
+  CATS,
+  CAT_ORDER,
+  byCat,
+  hashFor,
+  type Category,
+  type Route,
+} from "../data/content";
+import { LANGS, useI18n, type Lang } from "../i18n";
+import { IconChevronR, IconClose, IconFlame, IconMenu, IconSearch, Logo } from "./icons";
+import { ScoreBadge } from "./Cards";
 
-const NAV: { label: string; cat: Category }[] = [
-  { label: "News", cat: "news" },
-  { label: "Tests", cat: "tests" },
-  { label: "Tech", cat: "tech" },
-  { label: "Guides", cat: "guides" },
-  { label: "eSport", cat: "esport" },
-];
+const MEGA_CATS: Category[] = ["games", "hardware", "guides", "reviews"];
 
-interface HeaderProps {
-  route: Route;
-  navigate: (r: Route) => void;
+function GlobeIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
+    </svg>
+  );
 }
 
-export function Header({ route, navigate }: HeaderProps) {
+export function Header({ route, navigate }: { route: Route; navigate: (r: Route) => void }) {
+  const { lang, setLang, t, at } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let raf = 0;
     const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 12);
-        const h = document.documentElement;
-        const max = h.scrollHeight - window.innerHeight;
-        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-      });
+      setScrolled(window.scrollY > 24);
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      setProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (searchOpen) inputRef.current?.focus();
-  }, [searchOpen]);
+    const onClick = (e: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) setSearchOpen(false);
+      if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false);
+    };
+    window.addEventListener("mousedown", onClick);
+    return () => window.removeEventListener("mousedown", onClick);
+  }, []);
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    return ARTICLES.filter(
-      (a) =>
-        a.title.toLowerCase().includes(q) ||
-        a.excerpt.toLowerCase().includes(q) ||
-        a.tags.some((t) => t.toLowerCase().includes(q))
-    ).slice(0, 6);
-  }, [query]);
+  const q = query.trim().toLowerCase();
+  const results = q.length >= 2 ? ARTICLES.filter((a) => (a.title + " " + a.excerpt).toLowerCase().includes(q)).slice(0, 6) : [];
 
   const go = (r: Route) => {
     navigate(r);
@@ -64,227 +65,296 @@ export function Header({ route, navigate }: HeaderProps) {
     setQuery("");
   };
 
-  const isActive = (cat: Category) => route.page === "category" && route.cat === cat;
+  const activeCat = route.page === "category" ? route.cat : null;
 
   return (
-    <>
-      <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-          scrolled
-            ? "border-line/80 bg-base/80 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-            : "border-line/40 bg-base/55 backdrop-blur-lg"
+    <header className="sticky top-0 z-50">
+      {/* barre supérieure */}
+      <div
+        className={`border-b border-line/70 bg-base/85 backdrop-blur-xl transition-all duration-300 ${
+          scrolled ? "py-2" : "py-3.5"
         }`}
       >
-        {/* progression de lecture */}
-        <div
-          className="absolute left-0 top-0 h-[2px] w-full origin-left bg-punch"
-          style={{ transform: `scaleX(${progress})` }}
-        />
-        <div className="mx-auto flex h-[70px] max-w-7xl items-center gap-6 px-4 sm:px-6">
-          {/* logo */}
-          <button onClick={() => go({ page: "home" })} className="group flex shrink-0 items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 sm:px-6">
+          <button onClick={() => go({ page: "home" })} className="group flex shrink-0 items-center gap-2.5" aria-label="PunchGamer home">
             <Logo className="h-9 w-9 transition-transform duration-300 group-hover:-rotate-6" />
-            <span className="text-left leading-none">
-              <span className="font-display text-[26px] font-bold italic tracking-wide">
-                PUNCH<span className="text-punch">GAMER</span>
-              </span>
-              <span className="mt-0.5 hidden text-[8.5px] font-semibold uppercase tracking-[0.38em] text-fog sm:block">
-                Tests · News · Guides
-              </span>
+            <span className={`font-display font-bold italic leading-none tracking-wide transition-all duration-300 ${scrolled ? "text-xl" : "text-2xl"}`}>
+              PUNCH<span className="text-punch">GAMER</span>
             </span>
           </button>
 
-          {/* nav desktop */}
-          <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex" aria-label="Navigation principale">
-            {NAV.map((item) =>
-              item.cat === "tests" || item.cat === "tech" || item.cat === "guides" ? (
-                <div key={item.cat} className="has-mega relative">
+          {/* recherche */}
+          <div ref={searchRef} className="relative ml-auto hidden w-64 md:block lg:w-80">
+            <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fog" />
+            <input
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSearchOpen(true);
+              }}
+              onFocus={() => setSearchOpen(true)}
+              placeholder={t("search_ph")}
+              className="notch-tr w-full border border-line bg-ink/70 py-2 pl-9 pr-3 text-sm text-paper placeholder:text-fog/70 focus:border-punch focus:outline-none"
+            />
+            {searchOpen && q.length >= 2 && (
+              <div className="notch-tr absolute right-0 top-full z-50 mt-2 w-full max-w-[calc(100vw-2rem)] border border-line bg-panel/95 p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+                {results.length === 0 && <p className="px-3 py-3 text-sm text-fog">No match — try “GTA”, “GPU” or “castle”.</p>}
+                {results.map((a) => (
                   <button
-                    onClick={() => go({ page: "category", cat: item.cat })}
-                    data-active={isActive(item.cat)}
-                    className="link-slash font-display text-[15px] font-medium uppercase tracking-[0.14em] text-paper/85 transition-colors hover:text-paper"
+                    key={a.id}
+                    onClick={() => go({ page: "article", id: a.id })}
+                    className="flex w-full items-center gap-3 px-2 py-2 text-left transition-colors hover:bg-raise"
                   >
-                    {item.label}
+                    <img src={a.image} alt="" className="h-10 w-14 shrink-0 object-cover" loading="lazy" />
+                    <span className="min-w-0">
+                      <span className="block truncate font-display text-[13px] font-semibold uppercase tracking-wide text-paper">
+                        {at(a).t}
+                      </span>
+                      <span className="text-[11px] uppercase tracking-widest" style={{ color: CATS[a.category].color }}>
+                        {t(`nav_${a.category}`)} · {a.readMin} {t("minRead")}
+                      </span>
+                    </span>
+                    {a.reviewData && <ScoreBadge score={a.reviewData.score} className="ml-auto" />}
                   </button>
-                  <div className="absolute left-1/2 top-full z-50 w-[720px] -translate-x-1/2 pt-5">
-                    <div className="mega notch-tr border border-line bg-panel/95 p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl">
-                      <div className="grid grid-cols-3 gap-4">
-                        {ARTICLES.filter((a) => a.category === item.cat)
-                          .slice(0, 3)
-                          .map((a) => (
-                            <MegaMini key={a.id} a={a} onOpen={() => go(routeFor(a))} />
-                          ))}
-                      </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* langue */}
+          <div ref={langRef} className="relative hidden md:block">
+            <button
+              onClick={() => setLangOpen((o) => !o)}
+              aria-haspopup="listbox"
+              aria-expanded={langOpen}
+              className={`flex items-center gap-2 border px-3 py-2 text-sm font-semibold uppercase tracking-widest transition-all ${
+                langOpen ? "border-neon text-neon" : "border-line text-fog hover:border-neon hover:text-neon"
+              }`}
+            >
+              <GlobeIcon />
+              {LANGS.find((l) => l.code === lang)?.label}
+              <span className="text-[9px]">▼</span>
+            </button>
+            {langOpen && (
+              <ul role="listbox" className="notch-tr absolute right-0 top-full z-50 mt-2 w-44 border border-line bg-panel/95 p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+                {LANGS.map((l) => (
+                  <li key={l.code}>
+                    <button
+                      role="option"
+                      aria-selected={lang === l.code}
+                      onClick={() => {
+                        setLang(l.code as Lang);
+                        setLangOpen(false);
+                      }}
+                      className={`flex w-full items-center justify-between px-3 py-2 text-sm transition-colors hover:bg-raise ${
+                        lang === l.code ? "text-neon" : "text-paper"
+                      }`}
+                    >
+                      {l.native}
+                      <span className="text-[11px] uppercase tracking-widest text-fog">{l.label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <button
+            onClick={() => go({ page: "about" })}
+            className="btn-cut hidden bg-punch px-5 py-2 font-display text-sm font-semibold uppercase tracking-widest text-paper transition-all hover:brightness-110 md:block"
+          >
+            {t("nav_about")}
+          </button>
+
+          <button
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open menu"
+            className="ml-auto grid h-10 w-10 place-items-center border border-line text-paper md:hidden"
+          >
+            <IconMenu />
+          </button>
+        </div>
+      </div>
+
+      {/* barre de catégories */}
+      <nav aria-label="Main categories" className="border-b border-line/70 bg-ink/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-stretch px-4 sm:px-6">
+          {CAT_ORDER.map((c) => {
+            const isMega = MEGA_CATS.includes(c);
+            const active = activeCat === c;
+            return (
+              <div key={c} className={`relative has-mega ${isMega ? "group" : ""}`}>
+                <button
+                  onClick={() => go({ page: "category", cat: c })}
+                  data-active={active}
+                  className={`link-slash flex items-center gap-1.5 px-3 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.18em] transition-colors sm:px-4 ${
+                    active ? "text-paper" : "text-fog hover:text-paper"
+                  }`}
+                >
+                  {t(`nav_${c}`)}
+                  {isMega && <IconChevronR className="h-3 w-3 opacity-60 transition-transform duration-200 group-hover:rotate-90" />}
+                </button>
+
+                {isMega && (
+                  <div className="mega absolute left-0 top-full z-50 w-[620px] max-w-[calc(100vw-2rem)] border border-line bg-panel/95 p-5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+                    <div className="mb-4 flex items-baseline justify-between">
+                      <p className="font-display text-lg font-bold italic uppercase tracking-wide text-paper">
+                        {t(`nav_${c}`)}
+                        <span className="ml-2 inline-block h-2 w-2 rotate-45" style={{ backgroundColor: CATS[c].color }} />
+                      </p>
                       <button
-                        onClick={() => go({ page: "category", cat: item.cat })}
-                        className="group/link mt-5 flex w-full items-center gap-2 border-t border-line pt-4 font-display text-[13px] font-semibold uppercase tracking-[0.2em] transition-colors"
-                        style={{ color: CATS[item.cat].color }}
+                        onClick={() => go({ page: "category", cat: c })}
+                        className="text-xs font-semibold uppercase tracking-widest text-fog transition-colors hover:text-punch"
                       >
-                        Tous les {CATS[item.cat].label.toLowerCase()}
-                        <IconChevronR className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                        {t("viewAll")} →
                       </button>
                     </div>
+                    <div className="grid grid-cols-3 gap-4">
+                      {byCat(c).slice(0, 3).map((a) => (
+                        <button key={a.id} onClick={() => go({ page: "article", id: a.id })} className="group/item text-left">
+                          <div className="overflow-hidden">
+                            <img
+                              src={a.image}
+                              alt={a.imageAlt}
+                              loading="lazy"
+                              className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+                            />
+                          </div>
+                          <p className="mt-2 font-display text-[13px] font-semibold uppercase leading-snug tracking-wide text-paper line-clamp-2 transition-colors group-hover/item:text-punch">
+                            {at(a).t}
+                          </p>
+                          <p className="mt-1 text-[11px] uppercase tracking-widest text-fog">
+                            {a.readMin} {t("minRead")}
+                            {a.reviewData && <span className="ml-2 text-punch">★ {a.reviewData.score}</span>}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <button
-                  key={item.cat}
-                  onClick={() => go({ page: "category", cat: item.cat })}
-                  data-active={isActive(item.cat)}
-                  className="link-slash font-display text-[15px] font-medium uppercase tracking-[0.14em] text-paper/85 transition-colors hover:text-paper"
-                >
-                  {item.label}
-                </button>
-              )
-            )}
-          </nav>
-
-          {/* actions */}
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <button
-              onClick={() => go({ page: "about" })}
-              data-active={route.page === "about"}
-              className="link-slash hidden font-display text-[15px] font-medium uppercase tracking-[0.14em] text-paper/85 transition-colors hover:text-paper lg:block"
-            >
-              À propos
-            </button>
-            <div className="relative">
-              <div
-                className={`flex items-center overflow-hidden border transition-all duration-300 ${
-                  searchOpen ? "w-52 border-line bg-ink/80 sm:w-64" : "w-10 border-transparent"
-                }`}
-              >
-                <button
-                  onClick={() => setSearchOpen((v) => !v)}
-                  aria-label="Rechercher"
-                  className="grid h-10 w-10 shrink-0 place-items-center text-fog transition-colors hover:text-punch"
-                >
-                  <IconSearch className="h-[18px] w-[18px]" />
-                </button>
-                <input
-                  ref={inputRef}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Chercher un article…"
-                  className={`h-10 bg-transparent pr-3 text-sm text-paper placeholder:text-fog/50 focus:outline-none ${
-                    searchOpen ? "w-full" : "w-0"
-                  }`}
-                />
+                )}
               </div>
-              {searchOpen && results.length > 0 && (
-                <div className="notch-tr absolute right-0 top-full z-50 mt-3 w-[340px] max-w-[calc(100vw-2rem)] border border-line bg-panel/95 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:w-[400px]">
+            );
+          })}
+          <button
+            onClick={() => go({ page: "about" })}
+            data-active={route.page === "about"}
+            className="link-slash ml-auto hidden items-center px-3 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-fog transition-colors hover:text-paper sm:flex"
+          >
+            {t("nav_about")}
+          </button>
+        </div>
+        <div className="h-[3px] w-full bg-line/40">
+          <div className="h-full bg-punch" style={{ width: `${progress}%` }} />
+        </div>
+      </nav>
+
+      {/* ticker */}
+      <Ticker />
+
+      {/* menu mobile */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[70] overflow-y-auto bg-ink/97 backdrop-blur-xl md:hidden">
+          <div className="flex items-center justify-between border-b border-line px-5 py-4">
+            <span className="font-display text-xl font-bold italic">
+              PUNCH<span className="text-punch">GAMER</span>
+            </span>
+            <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="grid h-10 w-10 place-items-center border border-line text-paper">
+              <IconClose />
+            </button>
+          </div>
+          <nav className="px-5 py-6" aria-label="Mobile categories">
+            {CAT_ORDER.map((c, i) => (
+              <button
+                key={c}
+                onClick={() => go({ page: "category", cat: c })}
+                className="flex w-full items-center justify-between border-b border-line/60 py-4 text-left"
+              >
+                <span className="font-display text-3xl font-bold italic uppercase text-paper">
+                  <span className="mr-3 text-sm not-italic text-fog">0{i + 1}</span>
+                  {t(`nav_${c}`)}
+                </span>
+                <span className="h-2.5 w-2.5 rotate-45" style={{ backgroundColor: CATS[c].color }} />
+              </button>
+            ))}
+            <button onClick={() => go({ page: "about" })} className="mt-4 flex w-full items-center justify-between py-4 text-left">
+              <span className="font-display text-3xl font-bold italic uppercase text-paper">
+                <span className="mr-3 text-sm not-italic text-fog">06</span>
+                {t("nav_about")}
+              </span>
+              <IconChevronR className="h-5 w-5 text-punch" />
+            </button>
+
+            <div className="mt-6">
+              <p className="mb-2 text-[11px] uppercase tracking-[0.25em] text-fog">Language</p>
+              <div className="flex gap-2">
+                {LANGS.map((l) => (
+                  <button
+                    key={l.code}
+                    onClick={() => setLang(l.code as Lang)}
+                    className={`flex-1 border py-2.5 font-display text-sm font-semibold uppercase tracking-widest transition-all ${
+                      lang === l.code ? "border-neon bg-neon/10 text-neon" : "border-line text-fog"
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative mt-6">
+              <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fog" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("search_ph")}
+                className="w-full border border-line bg-panel py-3 pl-10 pr-3 text-sm text-paper placeholder:text-fog/70 focus:border-punch focus:outline-none"
+              />
+              {q.length >= 2 && (
+                <div className="mt-2 space-y-1">
                   {results.map((a) => (
                     <button
                       key={a.id}
-                      onClick={() => go(routeFor(a))}
-                      className="group flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-raise"
+                      onClick={() => go({ page: "article", id: a.id })}
+                      className="flex w-full items-center gap-3 border border-line/60 bg-panel px-2 py-2 text-left"
                     >
-                      <img src={a.image} alt="" className="h-11 w-16 shrink-0 object-cover" loading="lazy" />
-                      <span>
-                        <span
-                          className="block text-[10px] font-bold uppercase tracking-[0.2em]"
-                          style={{ color: CATS[a.category].color }}
-                        >
-                          {CATS[a.category].label}
-                        </span>
-                        <span className="block font-display text-sm uppercase leading-snug tracking-wide group-hover:text-punch line-clamp-1">
-                          {a.title}
-                        </span>
-                      </span>
+                      <img src={a.image} alt="" className="h-10 w-14 object-cover" />
+                      <span className="font-display text-[13px] font-semibold uppercase tracking-wide text-paper line-clamp-2">{at(a).t}</span>
                     </button>
                   ))}
                 </div>
               )}
             </div>
-            <button
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Menu"
-              className="grid h-10 w-10 place-items-center text-paper lg:hidden"
-            >
-              {mobileOpen ? <IconClose /> : <IconMenu />}
-            </button>
-          </div>
-        </div>
-
-        {/* menu mobile */}
-        {mobileOpen && (
-          <nav
-            className="border-t border-line bg-base/95 px-4 py-5 backdrop-blur-xl lg:hidden"
-            aria-label="Navigation mobile"
-          >
-            <div className="grid gap-1">
-              {NAV.map((item) => (
-                <button
-                  key={item.cat}
-                  onClick={() => go({ page: "category", cat: item.cat })}
-                  className="flex items-center justify-between border-b border-line/50 py-3 text-left font-display text-lg font-medium uppercase tracking-[0.12em]"
-                >
-                  {item.label}
-                  <IconChevronR className="h-4 w-4 text-punch" />
-                </button>
-              ))}
-              <button
-                onClick={() => go({ page: "about" })}
-                className="flex items-center justify-between py-3 text-left font-display text-lg font-medium uppercase tracking-[0.12em]"
-              >
-                À propos
-                <IconChevronR className="h-4 w-4 text-punch" />
-              </button>
-            </div>
           </nav>
-        )}
-      </header>
-      <Ticker />
-    </>
-  );
-}
-
-function MegaMini({ a, onOpen }: { a: Article; onOpen: () => void }) {
-  return (
-    <button onClick={onOpen} className="group text-left">
-      <div className="relative h-24 overflow-hidden">
-        <img
-          src={a.image}
-          alt={a.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <span
-          className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-500 group-hover:w-full"
-          style={{ backgroundColor: CATS[a.category].color }}
-        />
-      </div>
-      <p className="mt-2.5 font-display text-[13.5px] font-medium uppercase leading-snug tracking-wide transition-colors group-hover:text-punch line-clamp-2">
-        {a.title}
-      </p>
-      <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-fog">
-        {a.date}
-        {a.score !== undefined && <span className="text-punch"> · {a.score.toFixed(1)}/10</span>}
-      </p>
-    </button>
-  );
-}
-
-/* ---------- fil d'actualité défilant ---------- */
-export function Ticker() {
-  return (
-    <div className="relative z-40 border-b border-line bg-ink/70 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-stretch px-4 sm:px-6">
-        <div className="flex shrink-0 items-center gap-2 bg-punch px-4 font-display text-[11px] font-semibold uppercase tracking-[0.25em] text-paper">
-          <span className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-paper" />
-          Live
         </div>
-        <div className="marquee flex-1 self-center py-2.5 pl-4">
-          <div className="marquee-track items-center">
-            {[...TICKER, ...TICKER].map((t, i) => (
-              <span key={i} className="mr-10 flex items-center gap-3 whitespace-nowrap text-xs text-fog">
-                <span className="inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-punch" />
-                <span className="text-paper/80">{t}</span>
-              </span>
-            ))}
-          </div>
+      )}
+    </header>
+  );
+}
+
+function Ticker() {
+  const { t } = useI18n();
+  const items = ARTICLES.filter((a) => a.hot).map((a) => a.title);
+  const loop = [...items, ...items];
+  return (
+    <div className="border-b border-line/70 bg-panel/60">
+      <div className="marquee mx-auto flex max-w-7xl items-center px-4 sm:px-6">
+        <span className="clip-tag my-1.5 mr-4 flex shrink-0 items-center gap-1.5 bg-punch px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-paper">
+          <IconFlame className="h-3 w-3" />
+          {t("hot")}
+        </span>
+        <div className="marquee-track items-center py-2">
+          {loop.map((txt, i) => (
+            <span key={i} className="flex shrink-0 items-center text-[13px] text-fog">
+              <span className="transition-colors hover:text-paper">{txt}</span>
+              <span className="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-punch/70" />
+            </span>
+          ))}
         </div>
       </div>
     </div>
   );
+}
+
+export function langNoteIfNeeded(route: Route) {
+  return route.page === "article";
 }
