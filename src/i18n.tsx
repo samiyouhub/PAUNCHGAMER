@@ -59,7 +59,7 @@ const fr: Dict = {
   fName: "Votre nom", fEmail: "Email", fSubject: "Sujet", fMsg: "Message", send: "Envoyer", sentTitle: "Message envoyé",
   sentText: "Merci — réponse sous 48 heures. Pour une info urgente, ajoutez « EMBARGO » dans le sujet.",
   legalTitle: "Mentions légales", privacyTitle: "Politique de confidentialité", articlesLabel: "articles",
-  missionKicker: "Indépendant depuis le premier jour", missionTitle: "Des notes auditabless",
+  missionKicker: "Indépendant depuis le premier jour", missionTitle: "Des notes que l'on peut auditer",
   missionText: "PunchGamer existe parce que les notes sont devenues du marketing. Les nôtres sont livrées avec le protocole de test complet, le matériel exact utilisé et les données brutes. Si vous ne pouvez pas reproduire nos chiffres, c'est que nous avons échoué.",
   method1t: "Acheter, jamais accepter", method1x: "Pas de versions presse sous embargo. Copies retail dès que possible.",
   method2t: "Publier le protocole", method2x: "Heures de jeu, réglages, plateforme — sur chaque test.",
