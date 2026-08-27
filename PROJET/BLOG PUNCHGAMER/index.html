@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#141622" />
+<meta name="description" content="PunchGamer — independent gaming media: scored reviews with a published test protocol, hardware benchmarks, step-by-step guides and breaking news." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141622'/%3E%3Cpath d='M18 3 7 18h7l-2 11L25 13h-7l2-10z' fill='%23FF3366'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<title>PunchGamer — Gaming News, Reviews, Hardware &amp; Guides</title>
+<style>
+:root{
+  --ink:#0D0F17; --base:#141622; --panel:#1A1E2F; --raise:#212640; --line:#2B3049;
+  --punch:#FF3366; --neon:#00D2FF; --gold:#FFC145; --mint:#3DDC97;
+  --fog:#9AA3B8; --paper:#F2F4FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--paper);font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(900px 520px at 88% -8%,rgba(0,210,255,.09),transparent 62%),
+  radial-gradient(820px 540px at -8% 18%,rgba(255,51,102,.10),transparent 60%),
+  radial-gradient(760px 760px at 50% 118%,rgba(0,210,255,.06),transparent 65%),
+  linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:auto,auto,auto,46px 46px,46px 46px}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--punch);color:var(--paper)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.disp{font-family:"Oswald",sans-serif;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.clip{clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.btn{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);display:inline-flex;align-items:center;gap:10px;background:var(--punch);color:var(--paper);font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:13px;padding:14px 28px;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.notch{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.tag{display:inline-block;font-family:"Oswald",sans-serif;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);color:var(--ink)}
+.kick{display:flex;align-items:center;gap:10px;font-family:"Oswald",sans-serif;font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.kick::before{content:"";width:32px;height:3px;background:var(--punch)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50}
+.topbar{background:rgba(13,15,23,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Oswald",sans-serif;font-style:italic;font-weight:700;font-size:22px;letter-spacing:.02em}
+.logo em{color:var(--punch);font-style:italic}
+.search{position:relative;margin-left:auto}
+.search input{background:var(--panel);border:1px solid var(--line);color:var(--paper);padding:9px 14px 9px 36px;width:230px;font-size:13px;transition:border-color .2s,width .25s}
+.search input:focus{outline:none;border-color:var(--neon);width:280px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--fog)}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 12px;font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.15em;color:var(--paper);transition:border-color .2s}
+.lang>button:hover{border-color:var(--punch)}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);background:var(--panel);border:1px solid var(--line);min-width:150px;display:none;box-shadow:0 24px 50px -18px rgba(0,0,0,.8)}
+.lang.open ul{display:block}
+.lang li button{display:flex;justify-content:space-between;gap:16px;width:100%;padding:10px 14px;font-size:13px;color:var(--fog);transition:background .15s,color .15s}
+.lang li button:hover{background:var(--raise);color:var(--paper)}
+.lang li button.on{color:var(--punch)}
+.burger{display:none;flex-direction:column;gap:5px;padding:8px}
+.burger span{width:22px;height:2px;background:var(--paper);transition:transform .25s,opacity .25s}
+.catbar{background:var(--ink);border-bottom:1px solid var(--line)}
+.catbar .wrap{display:flex;align-items:center;gap:26px;height:46px;overflow-x:auto;scrollbar-width:none}
+.catbar .wrap::-webkit-scrollbar{display:none}
+.catbar a{position:relative;font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--fog);white-space:nowrap;transition:color .2s}
+.catbar a::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:3px;background:var(--punch);transform:skewX(-24deg) scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.16,1,.3,1)}
+.catbar a:hover{color:var(--paper)}
+.catbar a:hover::after,.catbar a.on::after{transform:skewX(-24deg) scaleX(1)}
+.catbar a.on{color:var(--paper)}
+.catbar .about{margin-left:auto;color:var(--gold)}
+.catbar .dots{display:flex;gap:5px}
+.catbar .dots i{width:6px;height:6px;transform:rotate(45deg);background:var(--line)}
+.catbar .dots i:first-child{background:var(--punch)}
+.catbar .dots i:nth-child(2){background:var(--neon)}
+.catbar .dots i:nth-child(3){background:var(--gold)}
+.mobilemenu{display:none;background:var(--ink);border-bottom:1px solid var(--line);padding:14px 20px 20px}
+.mobilemenu.open{display:block}
+.mobilemenu a{display:block;padding:11px 0;font-family:"Oswald",sans-serif;font-weight:600;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog);border-bottom:1px solid var(--line)}
+
+/* ---------- ticker ---------- */
+.ticker{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--ink);height:38px}
+.ticker .live{display:flex;align-items:center;gap:8px;padding:0 18px;background:var(--punch);color:var(--paper);font-family:"Oswald",sans-serif;font-weight:700;font-size:12px;letter-spacing:.25em;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.ticker .live i{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:pulse 1.5s infinite}
+.ticker .feed{flex:1;overflow:hidden;display:flex;align-items:center}
+.ticker .track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker .item{display:flex;align-items:center;gap:10px;padding:0 26px;font-size:12.5px;color:var(--fog);white-space:nowrap}
+.ticker .item b{color:var(--paper);font-weight:600}
+.ticker .item::before{content:"◆";color:var(--punch);font-size:9px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:clamp(440px,72vh,640px);overflow:hidden;border-bottom:1px solid var(--line)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide.on img{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.11)}}
+.slide .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,23,.94) 0%,rgba(13,15,23,.62) 48%,rgba(13,15,23,.15) 100%),linear-gradient(0deg,var(--base) 0%,transparent 32%)}
+.slide .inner{position:absolute;left:0;right:0;bottom:0;padding:0 20px 64px}
+.slide .inner .wrap{max-width:760px}
+.slide h2{font-size:clamp(30px,4.6vw,54px);font-weight:700;font-style:italic;line-height:1.04;letter-spacing:.01em;margin:16px 0 14px;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+.slide p{max-width:560px;color:var(--fog);font-size:15px;line-height:1.65}
+.slide .meta{display:flex;gap:14px;margin-top:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog);font-family:"Oswald",sans-serif;font-weight:600}
+.slide .meta b{color:var(--paper)}
+.hero-ui{position:absolute;left:0;right:0;bottom:0;z-index:3}
+.hero-ui .wrap{display:flex;align-items:center;gap:18px;padding-bottom:18px}
+.hero-ui .arr{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);color:var(--paper);background:rgba(13,15,23,.6);transition:border-color .2s,background .2s}
+.hero-ui .arr:hover{border-color:var(--punch);background:var(--punch)}
+.hero-ui .prog{flex:1;height:2px;background:var(--line)}
+.hero-ui .prog i{display:block;height:100%;background:var(--punch);width:0}
+.hero-ui .count{font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--fog)}
+.hero-ui .count b{color:var(--paper)}
+
+/* ---------- sections ---------- */
+section{padding:64px 0}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.shead h2{font-size:clamp(24px,3vw,34px);font-weight:700;font-style:italic;letter-spacing:.02em}
+.shead a{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--punch);transition:letter-spacing .2s}
+.shead a:hover{letter-spacing:.3em}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s;cursor:pointer;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:var(--raise)}
+.card .img{position:relative;overflow:hidden;aspect-ratio:16/9}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card:hover .img img{transform:scale(1.07)}
+.card .img .tag{position:absolute;top:12px;left:12px}
+.card .img .score{position:absolute;bottom:12px;right:12px;font-family:"Oswald",sans-serif;font-weight:700;font-style:italic;font-size:26px;background:rgba(13,15,23,.85);padding:2px 12px;border-left:3px solid}
+.card .body{display:flex;flex-direction:column;flex:1;padding:18px}
+.card h3{font-size:17px;font-weight:600;line-height:1.25;letter-spacing:.02em;transition:color .2s}
+.card:hover h3{color:var(--punch)}
+.card .x{margin-top:10px;font-size:13px;line-height:1.6;color:var(--fog);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);font-family:"Oswald",sans-serif;font-weight:600}
+.card .meta .sep{color:var(--line)}
+.hotdot{display:inline-flex;align-items:center;gap:6px;color:var(--punch)}
+.hotdot i{width:6px;height:6px;border-radius:50%;background:var(--punch);animation:pulse 1.5s infinite}
+
+/* ---------- trending ---------- */
+.trend{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.titem{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:border-color .25s,transform .25s}
+.titem:hover{border-color:var(--punch);transform:translateY(-3px)}
+.titem .n{font-family:"Oswald",sans-serif;font-weight:700;font-style:italic;font-size:44px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--punch)}
+.titem h3{font-size:13.5px;font-weight:600;line-height:1.3;letter-spacing:.02em}
+.titem:hover h3{color:var(--punch)}
+.titem .c{margin-top:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-family:"Oswald",sans-serif;font-weight:600}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog);border:1px solid var(--line);padding:9px 18px;transition:all .2s}
+.tabs button:hover{color:var(--paper);border-color:var(--raise)}
+.tabs button.on{background:var(--punch);border-color:var(--punch);color:var(--paper)}
+.noresult{padding:60px 20px;text-align:center;color:var(--fog);border:1px dashed var(--line)}
+.noresult b{display:block;font-family:"Oswald",sans-serif;font-size:22px;text-transform:uppercase;color:var(--paper);margin-bottom:8px}
+
+/* ---------- lab ---------- */
+.lab{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
+.lab-main{position:relative;overflow:hidden;border:1px solid var(--line);cursor:pointer;min-height:420px}
+.lab-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.lab-main:hover img{transform:scale(1.05)}
+.lab-main .veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,15,23,.95) 8%,rgba(13,15,23,.25) 60%)}
+.lab-main .in{position:absolute;left:0;right:0;bottom:0;padding:28px}
+.lab-main h3{font-size:clamp(22px,2.4vw,30px);font-weight:700;line-height:1.1;font-style:italic;margin:12px 0 10px}
+.lab-main:hover h3{color:var(--neon)}
+.lab-main p{color:var(--fog);font-size:14px;line-height:1.6;max-width:520px}
+.lab-side{display:grid;gap:22px}
+.mini{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);padding:14px;cursor:pointer;transition:border-color .25s,transform .25s}
+.mini:hover{border-color:var(--neon);transform:translateX(4px)}
+.mini img{width:130px;height:92px;object-fit:cover;flex-shrink:0}
+.mini h3{font-size:14.5px;font-weight:600;line-height:1.3}
+.mini:hover h3{color:var(--neon)}
+.mini .meta{margin-top:8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);font-family:"Oswald",sans-serif;font-weight:600}
+.neonline{height:1px;background:linear-gradient(90deg,var(--neon),transparent);margin-top:8px}
+
+/* ---------- guide showcase ---------- */
+.gshow{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.check{border:1px solid var(--line);background:var(--panel)}
+.check li{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;line-height:1.5;transition:background .2s}
+.check li:last-child{border-bottom:none}
+.check li:hover{background:var(--raise)}
+.check li .box{width:18px;height:18px;border:1px solid var(--fog);flex-shrink:0;margin-top:2px;display:grid;place-items:center;font-size:12px;color:var(--ink);transition:all .2s}
+.check li.done{color:var(--fog);text-decoration:line-through;text-decoration-color:var(--mint)}
+.check li.done .box{background:var(--mint);border-color:var(--mint)}
+.check li.done .box::after{content:"✓"}
+.faq{border:1px solid var(--line);background:var(--panel)}
+.faq .q{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;font-family:"Oswald",sans-serif;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em;transition:color .2s}
+.faq .q:hover{color:var(--punch)}
+.faq .q .chev{color:var(--punch);transition:transform .3s;flex-shrink:0}
+.faq .item.open .chev{transform:rotate(90deg)}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq .a p{padding:0 18px 16px;font-size:13.5px;line-height:1.65;color:var(--fog)}
+
+/* ---------- cats ---------- */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.catcard{position:relative;border:1px solid var(--line);background:var(--panel);padding:26px;cursor:pointer;overflow:hidden;transition:transform .3s,border-color .3s}
+.catcard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-24deg,currentColor 0 14px,transparent 14px 44px);opacity:.05;transition:opacity .3s}
+.catcard:hover{transform:translateY(-5px)}
+.catcard:hover::before{opacity:.1}
+.catcard h3{font-size:22px;font-weight:700;font-style:italic}
+.catcard p{margin-top:10px;font-size:13px;line-height:1.6;color:var(--fog);position:relative}
+.catcard .go{margin-top:18px;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;position:relative;transition:letter-spacing .2s}
+.catcard:hover .go{letter-spacing:.3em}
+
+/* ---------- about strip ---------- */
+.about-strip{border:1px solid var(--line);background:linear-gradient(120deg,var(--panel),var(--ink));padding:52px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.about-strip::before{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border:1px solid var(--line);transform:rotate(45deg)}
+.about-strip h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;font-style:italic;line-height:1.05;margin:12px 0 16px}
+.about-strip p{color:var(--fog);font-size:15px;line-height:1.7;max-width:520px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.stat{border:1px solid var(--line);background:rgba(13,15,23,.5);padding:20px}
+.stat b{display:block;font-family:"Oswald",sans-serif;font-weight:700;font-style:italic;font-size:34px;line-height:1}
+.stat span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog);font-family:"Oswald",sans-serif;font-weight:600}
+
+/* ---------- newsletter + contact ---------- */
+.nl{border:1px solid var(--punch);background:repeating-linear-gradient(-24deg,rgba(255,51,102,.07) 0 18px,transparent 18px 46px),var(--panel);padding:44px;display:flex;gap:34px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nl h2{font-size:clamp(24px,3vw,34px);font-weight:700;font-style:italic}
+.nl p{color:var(--fog);font-size:14px;max-width:440px;margin-top:8px;line-height:1.6}
+.nl form,.cform .row{display:flex;gap:10px;flex-wrap:wrap}
+.nl input,.cform input,.cform textarea{background:var(--ink);border:1px solid var(--line);color:var(--paper);padding:13px 16px;font:inherit;font-size:14px;min-width:220px;flex:1}
+.nl input:focus,.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--neon)}
+.ok{color:var(--mint);font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.cform{max-width:720px}
+.cform input,.cform textarea{width:100%;margin-bottom:12px}
+.cform textarea{resize:vertical;min-height:130px}
+.cform .err{border-color:var(--punch) !important}
+.cform .msg{font-size:12px;color:var(--punch);margin:-6px 0 10px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start}
+.desks{border:1px solid var(--line);background:var(--panel);padding:26px}
+.desks h3{font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--neon);margin-bottom:14px}
+.desks li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--fog)}
+.desks li:last-child{border:none}
+.desks li b{color:var(--paper);font-weight:600}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--ink);margin-top:40px}
+footer .stripe{height:4px;background:repeating-linear-gradient(-24deg,rgba(255,51,102,.5) 0 16px,transparent 16px 40px)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding:52px 0 34px}
+.fgrid h4{font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;margin-bottom:16px}
+.fgrid li{list-style:none;margin-bottom:9px}
+.fgrid a,.fgrid button{font-size:13.5px;color:var(--fog);transition:color .2s}
+.fgrid a:hover,.fgrid button:hover{color:var(--paper)}
+.fgrid .blurb{color:var(--fog);font-size:13.5px;line-height:1.65;max-width:300px;margin-top:14px}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog);font-family:"Oswald",sans-serif;font-weight:600}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow-y:auto;background:rgba(13,15,23,.86);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.modal .box{width:100%;max-width:820px;background:var(--base);border:1px solid var(--line);animation:pop .35s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.modal .img{position:relative;aspect-ratio:21/9;overflow:hidden}
+.modal .img img{width:100%;height:100%;object-fit:cover}
+.modal .close{position:absolute;top:14px;right:14px;width:40px;height:40px;display:grid;place-items:center;background:var(--ink);border:1px solid var(--line);color:var(--paper);font-size:18px;transition:all .2s}
+.modal .close:hover{background:var(--punch);border-color:var(--punch)}
+.modal .bd{padding:30px 34px 36px}
+.modal h2{font-size:clamp(22px,3vw,32px);font-weight:700;font-style:italic;line-height:1.1;margin:14px 0 12px}
+.modal .x{color:var(--fog);font-size:15px;line-height:1.7}
+.modal .meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog);font-family:"Oswald",sans-serif;font-weight:600}
+.modal .note{margin-top:22px;padding:14px 18px;border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--fog)}
+.modal .note b{color:var(--neon)}
+.btt{position:fixed;bottom:22px;right:22px;z-index:60;display:none;align-items:center;gap:8px;background:var(--punch);color:var(--paper);font-family:"Oswald",sans-serif;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:13px 18px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);box-shadow:0 18px 36px -10px rgba(255,51,102,.5)}
+.btt.show{display:inline-flex}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .trend{grid-template-columns:repeat(2,1fr)}
+  .lab,.gshow,.split,.about-strip{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .search{display:none}
+  .burger{display:flex}
+  .g3,.g4,.cats,.trend,.stats{grid-template-columns:1fr}
+  .titem .n{font-size:32px}
+  .about-strip{padding:32px}
+  .nl{padding:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .rv{opacity:1;transform:none}
+  .ticker .track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="logo" href="#" aria-label="PunchGamer home">
+        <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0D0F17"/><path d="M18 3 7 18h7l-2 11L25 13h-7l2-10z" fill="#FF3366"/></svg>
+        PUNCH<em>GAMER</em>
+      </a>
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" data-i18n-ph="search_ph" placeholder="Search articles…" aria-label="Search articles" />
+      </div>
+      <div class="lang" id="langBox">
+        <button id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.6 3 14.4 0 18M12 3c-3 3.6-3 14.4 0 18"/></svg>
+          <span id="langLabel">EN</span> ▾
+        </button>
+        <ul id="langMenu" role="menu"></ul>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="catbar">
+    <div class="wrap">
+      <a href="#news" data-cat="news" data-i18n="nav_news">News</a>
+      <a href="#games" data-cat="games" data-i18n="nav_games">Games</a>
+      <a href="#hardware" data-cat="hardware" data-i18n="nav_hardware">Hardware</a>
+      <a href="#guides" data-cat="guides" data-i18n="nav_guides">Guides</a>
+      <a href="#reviews" data-cat="reviews" data-i18n="nav_reviews">Reviews</a>
+      <a class="about" href="#contact" data-i18n="nav_about">About</a>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+  <div class="ticker">
+    <span class="live"><i></i><span data-i18n="live">LIVE</span></span>
+    <div class="feed"><div class="track" id="tickerTrack"></div></div>
+  </div>
+  <nav class="mobilemenu" id="mobileMenu">
+    <a href="#news" data-i18n="nav_news">News</a>
+    <a href="#games" data-i18n="nav_games">Games</a>
+    <a href="#hardware" data-i18n="nav_hardware">Hardware</a>
+    <a href="#guides" data-i18n="nav_guides">Guides</a>
+    <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+    <a href="#contact" data-i18n="nav_about">About</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <div class="hero" id="hero" aria-label="Featured stories"></div>
+  <div class="hero-ui">
+    <div class="wrap">
+      <button class="arr" id="prevSlide" aria-label="Previous slide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <div class="prog"><i id="progBar"></i></div>
+      <button class="arr" id="nextSlide" aria-label="Next slide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
+      <span class="count"><b id="slideNow">01</b> / <span id="slideTotal">03</span></span>
+    </div>
+  </div>
+
+  <!-- ================= TRENDING ================= -->
+  <section id="trending">
+    <div class="wrap">
+      <div class="shead rv">
+        <div><p class="kick" style="color:var(--punch)" data-i18n="trending">Trending now</p></div>
+      </div>
+      <div class="trend" id="trendGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ALL ARTICLES ================= -->
+  <section id="news" style="padding-top:10px">
+    <div class="wrap">
+      <div class="shead rv">
+        <div>
+          <p class="kick" style="color:var(--neon)">Newsroom</p>
+          <h2 style="margin-top:8px"><span data-i18n="latestNews">Latest news</span> &amp; coverage</h2>
+        </div>
+      </div>
+      <div class="tabs rv" id="tabs"></div>
+      <div class="grid g3" id="articleGrid"></div>
+      <div class="noresult" id="noResult" hidden>
+        <b data-i18n="noResultT">No match in the arcade</b>
+        <span data-i18n="noResultX">Try another keyword — or browse a category above.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HARDWARE LAB ================= -->
+  <section id="hardware">
+    <div class="wrap">
+      <div class="shead rv">
+        <div>
+          <p class="kick" style="color:var(--neon)">Benchmarked, not briefed</p>
+          <h2 style="margin-top:8px" data-i18n="hardwareLab">The Hardware Lab</h2>
+        </div>
+        <a href="#news" data-i18n="viewAll">View all</a>
+      </div>
+      <div class="lab rv" id="labGrid"></div>
+      <div class="neonline"></div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDES ================= -->
+  <section id="guides">
+    <div class="wrap">
+      <div class="shead rv">
+        <div>
+          <p class="kick" style="color:var(--gold)">Forged controller in hand</p>
+          <h2 style="margin-top:8px" data-i18n="guidesHub">Guides &amp; tutorials</h2>
+        </div>
+        <a href="#news" data-i18n="viewAll">View all</a>
+      </div>
+      <div class="gshow">
+        <div class="rv">
+          <h3 class="disp" style="font-size:19px;font-weight:700;margin-bottom:14px" id="guideTitle"></h3>
+          <ul class="check" id="checkList"></ul>
+        </div>
+        <div class="rv" style="transition-delay:.1s">
+          <h3 class="disp" style="font-size:19px;font-weight:700;margin-bottom:14px" data-i18n="faqTitle">Straight answers</h3>
+          <div class="faq" id="faqBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAMES ================= -->
+  <section id="games" style="padding-top:10px">
+    <div class="wrap">
+      <div class="cats rv" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT STRIP ================= -->
+  <section id="reviews" style="padding-top:10px">
+    <div class="wrap">
+      <div class="about-strip rv">
+        <div>
+          <p class="kick" data-i18n="missionKicker">Independent since day one</p>
+          <h2 data-i18n="missionTitle">Scores you can audit</h2>
+          <p data-i18n="missionText">PunchGamer exists because review scores became marketing. Ours ship with the full test protocol, the exact hardware we used and the raw benchmark data. If you can't reproduce our numbers, we failed.</p>
+          <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="#contact" data-i18n="ctaAbout">Meet the editors</a>
+            <a class="btn ghost" href="#hardware" data-i18n="howTested">How we tested</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b style="color:var(--punch)">120+</b><span data-i18n="statGames">games tested</span></div>
+          <div class="stat"><b style="color:var(--neon)">2,160</b><span data-i18n="statBench">benchmark runs</span></div>
+          <div class="stat"><b style="color:var(--gold)">4</b><span data-i18n="statTeam">editors, zero ads in reviews</span></div>
+          <div class="stat"><b style="color:var(--mint)">38K</b><span data-i18n="statCom">community members</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="nl rv">
+        <div>
+          <h2 data-i18n="nlTitle">The Punch Report</h2>
+          <p data-i18n="nlText">One sharp email every Friday: the week's scores, one honest hardware take, zero sponsored fluff.</p>
+        </div>
+        <form id="nlForm">
+          <input type="email" id="nlEmail" data-i18n-ph="email_ph" placeholder="you@player.gg" aria-label="Email" required />
+          <button class="btn" type="submit" id="nlBtn" data-i18n="subscribe">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" style="padding-top:10px">
+    <div class="wrap">
+      <div class="split">
+        <div class="rv">
+          <p class="kick">Newsroom</p>
+          <h2 style="font-size:clamp(28px,3.6vw,44px);font-weight:700;font-style:italic;margin:10px 0 12px" data-i18n="contactTitle">Contact the newsroom</h2>
+          <p style="color:var(--fog);line-height:1.7;max-width:520px" data-i18n="contactLead">Tips, corrections, press or partnership — a human reads every message. Response within 48h.</p>
+          <form class="cform" id="cForm" style="margin-top:26px" novalidate>
+            <div class="row">
+              <input id="cName" data-i18n-ph="fName" placeholder="Your name" aria-label="Name" />
+              <input id="cEmail" type="email" data-i18n-ph="fEmail" placeholder="Email" aria-label="Email" />
+            </div>
+            <input id="cSubject" data-i18n-ph="fSubject" placeholder="Subject" aria-label="Subject" />
+            <textarea id="cMsg" data-i18n-ph="fMsg" placeholder="Message" aria-label="Message"></textarea>
+            <p class="msg" id="cErr" hidden></p>
+            <button class="btn" type="submit" data-i18n="send">Send message</button>
+            <span class="ok" id="cOk" hidden style="margin-left:14px">✓ <span data-i18n="sentTitle">Message sent</span></span>
+          </form>
+        </div>
+        <aside class="desks rv" style="transition-delay:.1s">
+          <h3>NEWSROOM DESK</h3>
+          <ul>
+            <li><b>Tips &amp; leaks</b> — tips@punchgamer.gg</li>
+            <li><b>Corrections</b> — corrections@punchgamer.gg</li>
+            <li><b>Press</b> — press@punchgamer.gg</li>
+            <li><b>Partnerships</b> — partners@punchgamer.gg</li>
+          </ul>
+          <h3 style="margin-top:24px;color:var(--punch)">EMBARGO PROTOCOL</h3>
+          <p style="font-size:13px;color:var(--fog);line-height:1.65">Under embargo? Put “EMBARGO + date” in the subject line. Embargoed material is handled by the editor-in-chief only.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="stripe"></div>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#141622"/><path d="M18 3 7 18h7l-2 11L25 13h-7l2-10z" fill="#FF3366"/></svg>
+          PUNCH<em>GAMER</em>
+        </a>
+        <p class="blurb" data-i18n="footerTag">Independent gaming media: audited reviews, honest hardware, guides forged controller in hand.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footerCats">Categories</h4>
+        <ul>
+          <li><a href="#news" data-i18n="nav_news">News</a></li>
+          <li><a href="#games" data-i18n="nav_games">Games</a></li>
+          <li><a href="#hardware" data-i18n="nav_hardware">Hardware</a></li>
+          <li><a href="#guides" data-i18n="nav_guides">Guides</a></li>
+          <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerNewsroom">Newsroom</h4>
+        <ul>
+          <li><a href="#contact" data-i18n="nav_about">About</a></li>
+          <li><a href="mailto:redaction@punchgamer.gg" data-i18n="writeRedac">Write to the editors</a></li>
+          <li><a href="mailto:press@punchgamer.gg">Espace presse / Press</a></li>
+          <li><a href="#trending" data-i18n="trending">Trending now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerLegal">Legal</h4>
+        <ul>
+          <li><a href="mailto:legal@punchgamer.gg" data-i18n="legalTitle">Legal notice</a></li>
+          <li><a href="mailto:legal@punchgamer.gg" data-i18n="privacyTitle">Privacy policy</a></li>
+          <li><a href="mailto:ads@punchgamer.gg" data-i18n="adsTitle">Advertising — transparency first</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 PunchGamer — independent since day one</span>
+      <span>Made with 🎮 &amp; ⚡</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <div class="img">
+      <img id="mImg" src="" alt="" />
+      <button class="close" id="mClose" aria-label="Close">✕</button>
+    </div>
+    <div class="bd">
+      <span class="tag" id="mTag">NEWS</span>
+      <h2 id="mTitle"></h2>
+      <p class="x" id="mX"></p>
+      <div class="meta" id="mMeta"></div>
+      <div class="note" id="mNote"></div>
+    </div>
+  </div>
+</div>
+
+<button class="btt" id="btt" data-i18n="backTop">Top</button>
+
+<script>
+/* ============================================================
+   PunchGamer — portable single-page edition (EN / FR / ES / JP)
+   ============================================================ */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- i18n ---------- */
+const LANGS = [
+  { code: "en", label: "EN", native: "English" },
+  { code: "fr", label: "FR", native: "Français" },
+  { code: "es", label: "ES", native: "Español" },
+  { code: "ja", label: "JP", native: "日本語" },
+];
+const I18N = {
+  en: { nav_news:"News", nav_games:"Games", nav_hardware:"Hardware", nav_guides:"Guides", nav_reviews:"Reviews", nav_about:"About",
+    search_ph:"Search articles…", live:"LIVE", trending:"Trending now", latestNews:"Latest news", viewAll:"View all",
+    hardwareLab:"The Hardware Lab", guidesHub:"Guides & tutorials", minRead:"min read", all:"All", hot:"HOT", pillar:"PILLAR",
+    faqTitle:"Straight answers", missionKicker:"Independent since day one", missionTitle:"Scores you can audit",
+    missionText:"PunchGamer exists because review scores became marketing. Ours ship with the full test protocol, the exact hardware we used and the raw benchmark data. If you can't reproduce our numbers, we failed.",
+    ctaAbout:"Meet the editors", howTested:"How we tested", statGames:"games tested", statBench:"benchmark runs",
+    statTeam:"editors, zero ads in reviews", statCom:"community members", nlTitle:"The Punch Report",
+    nlText:"One sharp email every Friday: the week's scores, one honest hardware take, zero sponsored fluff.",
+    email_ph:"you@player.gg", subscribe:"Subscribe", subscribed:"You're in — see you Friday.",
+    contactTitle:"Contact the newsroom", contactLead:"Tips, corrections, press or partnership — a human reads every message. Response within 48h.",
+    fName:"Your name", fEmail:"Email", fSubject:"Subject", fMsg:"Message", send:"Send message", sentTitle:"Message sent",
+    legalTitle:"Legal notice", privacyTitle:"Privacy policy", backTop:"Top", footerCats:"Categories",
+    footerNewsroom:"Newsroom", footerLegal:"Legal", writeRedac:"Write to the editors", adsTitle:"Advertising — transparency first",
+    noResultT:"No match in the arcade", noResultX:"Try another keyword — or browse a category above.",
+    modalNote:"This is the portable edition. The full article — protocol, benchmarks, annotated screenshots and affiliate offers — lives in the complete PunchGamer build.",
+    by:"By", updated:"Updated", views:"views", errForm:"Please fill every field (message: 20+ characters, valid email).",
+    guideTitle:"Medieval castle checklist", check1:"Lay the 21×21 foundation grid", check2:"Raise the 9-block curtain walls", check3:"Place the four corner towers", check4:"Build the gatehouse + portcullis", check5:"Detail: banners, torches, interior",
+    faq1q:"Which version is this guide for?", faq1a:"Java 1.21+, but every technique works in Bedrock. Coordinates are shown for Java.",
+    faq2q:"How long does the build take?", faq2a:"Around 6–8 hours in survival for the full castle, or 90 minutes in creative with the material checklist pre-sorted.",
+    faq3q:"Do I need mods or shaders?", faq3a:"No. Vanilla only. We recommend shaders for the screenshots, but the build itself needs nothing.",
+    catNews:"Breaking news, patches, leaks and industry moves — verified before publishing.",
+    catGames:"Comparisons, rankings and features from 300+ combined hours of play.",
+    catHardware:"GPUs, builds and settings — every number from our open test bench.",
+    catGuides:"Step-by-step tutorials with personal screenshots and checklists.",
+    catReviews:"Scored reviews with a published protocol: hours, settings, config.",
+  },
+  fr: { nav_news:"Actus", nav_games:"Jeux", nav_hardware:"Hardware", nav_guides:"Guides", nav_reviews:"Tests", nav_about:"À propos",
+    search_ph:"Rechercher un article…", live:"DIRECT", trending:"Tendances", latestNews:"Dernières actus", viewAll:"Tout voir",
+    hardwareLab:"Le Labo Hardware", guidesHub:"Guides & tutoriels", minRead:"min de lecture", all:"Tout", hot:"CHAUD", pillar:"PILIER",
+    faqTitle:"Réponses directes", missionKicker:"Indépendant depuis le premier jour", missionTitle:"Des notes que l'on peut auditer",
+    missionText:"PunchGamer existe parce que les notes sont devenues du marketing. Les nôtres sont livrées avec le protocole de test complet, le matériel exact utilisé et les données brutes. Si vous ne pouvez pas reproduire nos chiffres, c'est que nous avons échoué.",
+    ctaAbout:"Rencontrer l'équipe", howTested:"Comment nous avons testé", statGames:"jeux testés", statBench:"runs de benchmark",
+    statTeam:"rédacteurs, zéro pub dans les tests", statCom:"membres de la communauté", nlTitle:"Le Punch Report",
+    nlText:"Un email percutant chaque vendredi : les notes de la semaine, un avis hardware honnête, zéro publi-reportage.",
+    email_ph:"vous@joueur.gg", subscribe:"S'abonner", subscribed:"C'est noté — à vendredi.",
+    contactTitle:"Contacter la rédaction", contactLead:"Infos, corrections, presse ou partenariats — chaque message est lu par un humain. Réponse sous 48h.",
+    fName:"Votre nom", fEmail:"Email", fSubject:"Sujet", fMsg:"Message", send:"Envoyer", sentTitle:"Message envoyé",
+    legalTitle:"Mentions légales", privacyTitle:"Politique de confidentialité", backTop:"Haut", footerCats:"Rubriques",
+    footerNewsroom:"La rédac", footerLegal:"Légal", writeRedac:"Écrire à la rédaction", adsTitle:"Publicité — la transparence d'abord",
+    noResultT:"Aucun résultat dans l'arcade", noResultX:"Essayez un autre mot-clé — ou parcourez une rubrique ci-dessus.",
+    modalNote:"Ceci est l'édition portable. L'article complet — protocole, benchmarks, captures annotées et offres affiliées — se trouve dans la version complète de PunchGamer.",
+    by:"Par", updated:"Mis à jour", views:"vues", errForm:"Merci de remplir tous les champs (message : 20 caractères min., email valide).",
+    guideTitle:"Checklist du château médiéval", check1:"Poser la grille de fondation 21×21", check2:"Monter les remparts de 9 blocs", check3:"Placer les quatre tours d'angle", check4:"Construire la porte + herse", check5:"Détails : bannières, torches, intérieur",
+    faq1q:"Pour quelle version ce guide ?", faq1a:"Java 1.21+, mais toutes les techniques fonctionnent sur Bedrock. Les coordonnées sont indiquées pour Java.",
+    faq2q:"Combien de temps pour la construction ?", faq2a:"Environ 6 à 8 heures en survie pour le château complet, ou 90 minutes en créatif avec les matériaux triés.",
+    faq3q:"Faut-il des mods ou des shaders ?", faq3a:"Non. 100 % vanilla. Les shaders sont recommandés pour les captures, mais la construction ne nécessite rien.",
+    catNews:"Actus chaudes, patchs, fuites et mouvements de l'industrie — vérifiés avant publication.",
+    catGames:"Comparatifs, classements et dossiers issus de plus de 300 heures de jeu cumulées.",
+    catHardware:"GPU, configs et réglages — chaque chiffre vient de notre banc de test ouvert.",
+    catGuides:"Tutoriels pas à pas avec captures personnelles et checklists.",
+    catReviews:"Tests notés avec protocole publié : heures, réglages, configuration.",
+  },
+  es: { nav_news:"Noticias", nav_games:"Juegos", nav_hardware:"Hardware", nav_guides:"Guías", nav_reviews:"Análisis", nav_about:"Nosotros",
+    search_ph:"Buscar artículos…", live:"EN VIVO", trending:"Tendencias", latestNews:"Últimas noticias", viewAll:"Ver todo",
+    hardwareLab:"El Laboratorio", guidesHub:"Guías y tutoriales", minRead:"min de lectura", all:"Todo", hot:"HOT", pillar:"PILAR",
+    faqTitle:"Respuestas directas", missionKicker:"Independientes desde el día uno", missionTitle:"Notas que puedes auditar",
+    missionText:"PunchGamer existe porque las notas se volvieron marketing. Las nuestras llegan con el protocolo de pruebas completo, el hardware exacto y los datos brutos. Si no puedes reproducir nuestros números, hemos fallado.",
+    ctaAbout:"Conoce al equipo", howTested:"Cómo lo hemos probado", statGames:"juegos probados", statBench:"ejecuciones de benchmark",
+    statTeam:"redactores, cero anuncios en análisis", statCom:"miembros de la comunidad", nlTitle:"The Punch Report",
+    nlText:"Un email afilado cada viernes: las notas de la semana, una opinión honesta de hardware, cero publi.",
+    email_ph:"tu@jugador.gg", subscribe:"Suscribirse", subscribed:"Dentro — nos vemos el viernes.",
+    contactTitle:"Contacta con la redacción", contactLead:"Pistas, correcciones, prensa o alianzas — un humano lee cada mensaje. Respuesta en 48h.",
+    fName:"Tu nombre", fEmail:"Email", fSubject:"Asunto", fMsg:"Mensaje", send:"Enviar mensaje", sentTitle:"Mensaje enviado",
+    legalTitle:"Aviso legal", privacyTitle:"Política de privacidad", backTop:"Arriba", footerCats:"Categorías",
+    footerNewsroom:"Redacción", footerLegal:"Legal", writeRedac:"Escribir a la redacción", adsTitle:"Publicidad — la transparencia primero",
+    noResultT:"Sin resultados en el arcade", noResultX:"Prueba otra palabra clave — o explora una categoría arriba.",
+    modalNote:"Esta es la edición portable. El artículo completo — protocolo, benchmarks, capturas anotadas y ofertas de afiliado — está en la versión completa de PunchGamer.",
+    by:"Por", updated:"Actualizado", views:"vistas", errForm:"Rellena todos los campos (mensaje: 20+ caracteres, email válido).",
+    guideTitle:"Checklist del castillo medieval", check1:"Trazar la cuadrícula base de 21×21", check2:"Levantar las murallas de 9 bloques", check3:"Colocar las cuatro torres esquineras", check4:"Construir la puerta + rastrillo", check5:"Detalles: estandartes, antorchas, interior",
+    faq1q:"¿Para qué versión es esta guía?", faq1a:"Java 1.21+, pero cada técnica funciona en Bedrock. Las coordenadas son de Java.",
+    faq2q:"¿Cuánto tarda la construcción?", faq2a:"Unas 6–8 horas en supervivencia para el castillo completo, o 90 minutos en creativo con los materiales ordenados.",
+    faq3q:"¿Necesito mods o shaders?", faq3a:"No. Solo vanilla. Recomendamos shaders para las capturas, pero la construcción no necesita nada.",
+    catNews:"Últimas noticias, parches, filtraciones y movimientos de la industria — verificados antes de publicar.",
+    catGames:"Comparativas, rankings y reportajes con más de 300 horas de juego combinadas.",
+    catHardware:"GPUs, builds y ajustes — cada cifra sale de nuestro banco abierto.",
+    catGuides:"Tutoriales paso a paso con capturas propias y checklists.",
+    catReviews:"Análisis con nota y protocolo publicado: horas, ajustes, equipo.",
+  },
+  ja: { nav_news:"ニュース", nav_games:"ゲーム", nav_hardware:"ハードウェア", nav_guides:"攻略", nav_reviews:"レビュー", nav_about:"運営情報",
+    search_ph:"記事を検索…", live:"ライブ", trending:"トレンド", latestNews:"最新ニュース", viewAll:"すべて見る",
+    hardwareLab:"ハードウェア・ラボ", guidesHub:"ガイド＆チュートリアル", minRead:"分で読めます", all:"すべて", hot:"注目", pillar:"ピラー",
+    faqTitle:"よくある質問", missionKicker:"初日から完全独立", missionTitle:"検証できるスコアを",
+    missionText:"レビュースコアがマーケティングになったからこそ、PunchGamerは存在します。私たちは完全なテスト手順・使用機材・生データを公開します。数字を再現できなければ、私たちの負けです。",
+    ctaAbout:"編集部を知る", howTested:"テスト方法", statGames:"本の検証タイトル", statBench:"回のベンチマーク",
+    statTeam:"名の編集者・レビュー内に広告なし", statCom:"人のコミュニティ", nlTitle:"パンチ・レポート",
+    nlText:"毎週金曜の1通：今週のスコア、本音のハードウェア評、宣伝ゼロ。",
+    email_ph:"you@player.gg", subscribe:"登録", subscribed:"登録完了 — 金曜日にお会いしましょう。",
+    contactTitle:"編集部へのお問い合わせ", contactLead:"情報提供・訂正・取材・提携 — すべて人が読みます。48時間以内に返信します。",
+    fName:"お名前", fEmail:"メールアドレス", fSubject:"件名", fMsg:"本文", send:"送信する", sentTitle:"送信しました",
+    legalTitle:"法的通知", privacyTitle:"プライバシーポリシー", backTop:"上へ", footerCats:"カテゴリ",
+    footerNewsroom:"編集部", footerLegal:"法務", writeRedac:"編集部へメール", adsTitle:"広告 — 透明性最優先",
+    noResultT:"一致する記事がありません", noResultX:"別のキーワードを試すか、上のカテゴリからご覧ください。",
+    modalNote:"これはポータブル版です。完全な記事（手順・ベンチ・注釈付きスクショ・アフィリエイト情報）はPunchGamer完全版にあります。",
+    by:"執筆", updated:"更新日", views:"ビュー", errForm:"すべての項目を入力してください（本文20文字以上・有効なメール）。",
+    guideTitle:"中世の城チェックリスト", check1:"21×21の基礎グリッドを敷く", check2:"9ブロックの城壁を積み上げる", check3:"四隅の塔を配置する", check4:"門楼と落とし格子を作る", check5:"旗・松明・内装の仕上げ",
+    faq1q:"対応バージョンは？", faq1a:"Java 1.21以降。すべてのテクニックはBedrockでも使えます。座標はJava基準です。",
+    faq2q:"完成までどれくらい？", faq2a:"サバイバルで約6〜8時間。クリエイティブなら材料を揃えて90分です。",
+    faq3q:"MODやシェーダーは必要？", faq3a:"不要です。完全バニラ。スクショにはシェーダー推奨ですが、建築自体は何も必要ありません。",
+    catNews:"速報・パッチ・リーク・業界動向 — 掲載前にすべて検証済み。",
+    catGames:"累計300時間超のプレイに基づく比較・ランキング・特集。",
+    catHardware:"GPU・構成・設定 — 数値はすべて公開テストベンチ由来。",
+    catGuides:"実機スクリーンショットとチェックリスト付きの完全チュートリアル。",
+    catReviews:"手順公開のスコア付きレビュー：時間・設定・構成を明記。",
+  },
+};
+
+/* ---------- images ---------- */
+const IMG = {
+  gta:"https://image.qwenlm.ai/generated-images/792b2827-56ac-45f5-adcd-321aea0396df/_result.png",
+  horizon:"https://image.qwenlm.ai/generated-images/93c0030a-4bb1-4b41-af98-d1f85bf1e4be/_result.png",
+  esport:"https://image.qwenlm.ai/generated-images/ea690971-1cc0-497d-b7a6-f9be9e7d7e7e/_result.png",
+  gpu:"https://image.qwenlm.ai/generated-images/e35361c4-e05c-4c1e-80ad-4441443b6c33/_result.png",
+  moba:"https://image.qwenlm.ai/generated-images/2f90ce7d-ab65-4d3c-a2b0-4aefe036fe78/_result.png",
+  racing:"https://image.qwenlm.ai/generated-images/99eec3da-2054-4e15-8fd9-5efe76078c66/_result.png",
+  space:"https://image.qwenlm.ai/generated-images/aaa73144-c0b4-4358-a75e-fbd9c09bae60/_result.png",
+  monitor:"https://image.qwenlm.ai/generated-images/43f9674e-ba3f-44c6-b2dc-b2a9830a1302/_result.png",
+};
+
+/* ---------- data: 16 articles, 4 languages ---------- */
+const CAT_COLOR = { news:"#FF3366", games:"#FFC145", hardware:"#00D2FF", guides:"#3DDC97", reviews:"#F2F4FA" };
+const ART = [
+ { id:"gta6-review", cat:"reviews", img:IMG.gta, score:9.8, hot:1, pillar:1, date:"May 26, 2026", read:24, views:"184.2K", author:"Alex Moreau",
+   t:{ en:"GTA VI Review: Rockstar's Magnum Opus Is Worth Every Second of the Wait",
+       fr:"Test GTA VI : le chef-d'œuvre de Rockstar valait chaque seconde d'attente",
+       es:"Análisis de GTA VI: la obra maestra de Rockstar valió cada segundo de espera",
+       ja:"GTA VI レビュー：待った甲斐があった、ロックスターの最高傑作" },
+   x:{ en:"Twelve years after GTA V, Rockstar finally delivers. Ninety hours in Leonida — and it just became our highest score ever.",
+       fr:"Douze ans après GTA V, Rockstar livre enfin. 90 heures dans Leonida — et notre meilleure note historique.",
+       es:"Doce años después de GTA V, Rockstar por fin entrega. 90 horas en Leonida y nuestra nota más alta de la historia.",
+       ja:"GTA Vから12年、ついに登場。レオニダで90時間プレイした史上最高点のレビュー。" } },
+ { id:"rtx-5080-review", cat:"hardware", img:IMG.gpu, score:9.0, hot:1, date:"Jun 2, 2026", read:18, views:"96.7K", author:"Sarah Chen",
+   t:{ en:"RTX 5080 Review: The 4K Sweet Spot — If You Swallow the Price",
+       fr:"Test RTX 5080 : le juste milieu de la 4K — si vous acceptez le prix",
+       es:"Análisis RTX 5080: el punto dulce del 4K, si aceptas el precio",
+       ja:"RTX 5080 レビュー：4Kのスイートスポット、ただし値段を飲めれば" },
+   x:{ en:"Forty-eight hours of benchmarks, thermals and frame-time analysis. The first truly sensible Blackwell card — with one big caveat.",
+       fr:"48 heures de benchmarks, thermiques et frametimes. La première carte Blackwell vraiment sensée — avec un gros bémol.",
+       es:"48 horas de benchmarks, térmicas y frametimes. La primera Blackwell realmente sensata, con una gran pega.",
+       ja:"48時間のベンチと温度検証。初のまともなBlackwellには大きな欠点も。" } },
+ { id:"best-gpus-2026", cat:"hardware", img:IMG.monitor, pillar:1, date:"Jun 6, 2026", read:22, views:"143.9K", author:"Sarah Chen",
+   t:{ en:"Best Graphics Cards of 2026: Top 5 Ranked by Real Benchmarks",
+       fr:"Meilleures cartes graphiques 2026 : top 5 sur vrais benchmarks",
+       es:"Mejores tarjetas gráficas de 2026: top 5 con benchmarks reales",
+       ja:"2026年ベストグラフィックボード Top5：実測ベンチで比較" },
+   x:{ en:"Eighteen games, four resolutions, every major 2026 GPU. The definitive ranking — and the card most people should actually buy.",
+       fr:"18 jeux, 4 résolutions, tous les GPU 2026 majeurs. Le classement définitif — et la carte à vraiment acheter.",
+       es:"18 juegos, 4 resoluciones y todas las GPU importantes de 2026. El ranking definitivo y la tarjeta que deberías comprar.",
+       ja:"18タイトル・4解像度で主要GPUを総検証。本当に買うべき1枚を発表。" } },
+ { id:"top-open-world-2026", cat:"games", img:IMG.space, pillar:1, date:"Jun 4, 2026", read:16, views:"88.4K", author:"Marcus Webb",
+   t:{ en:"Top 5 Open-World Games of 2026, Ranked After 300 Combined Hours",
+       fr:"Top 5 des jeux en monde ouvert de 2026, après 300 heures cumulées",
+       es:"Los 5 mejores mundos abiertos de 2026, tras 300 horas de juego",
+       ja:"2026年オープンワールド Top5：合計300時間で選出" },
+   x:{ en:"GTA VI, Starfall Protocol and three more worlds fight for the crown. Four editors, one argument, a final ranking.",
+       fr:"GTA VI, Starfall Protocol et trois autres mondes se disputent la couronne. Quatre rédacteurs, un débat, un classement.",
+       es:"GTA VI, Starfall Protocol y otros tres mundos pelean por la corona. Cuatro redactores, un debate y un ranking final.",
+       ja:"GTA VIやStarfall Protocolなど5世界が頂点を争う。編集者4人の最終ランキング。" } },
+ { id:"minecraft-castle", cat:"guides", img:IMG.horizon, pillar:1, date:"May 30, 2026", read:14, views:"72.1K", author:"Yuki Tanaka",
+   t:{ en:"How to Build a Medieval Castle in Minecraft: Step-by-Step Guide",
+       fr:"Construire un château médiéval sur Minecraft : le guide pas à pas",
+       es:"Cómo construir un castillo medieval en Minecraft: guía paso a paso",
+       ja:"Minecraftで中世の城を建てる：完全ステップバイステップガイド" },
+   x:{ en:"From the foundation grid to the banners: our full tutorial with personal screenshots, a material checklist and classic mistakes fixed.",
+       fr:"De la grille de fondation aux bannières : tutoriel complet avec captures perso, checklist et erreurs classiques corrigées.",
+       es:"Desde la cuadrícula base hasta los estandartes: tutorial completo con capturas propias, lista de materiales y errores corregidos.",
+       ja:"基礎グリッドから旗まで。実機スクショと材料チェックリスト付きの完全ガイド。" } },
+ { id:"horizon-pc-review", cat:"reviews", img:IMG.horizon, score:8.2, date:"May 28, 2026", read:12, views:"54.3K", author:"Alex Moreau",
+   t:{ en:"Horizon Zero Dawn PC Review in 2026: Still Worth Playing?",
+       fr:"Test PC d'Horizon Zero Dawn en 2026 : vaut-il toujours le coup ?",
+       es:"Análisis de Horizon Zero Dawn en PC (2026): ¿sigue valiendo la pena?",
+       ja:"2026年の今、Horizon Zero Dawn PC版はまだ遊ぶ価値があるか？" },
+   x:{ en:"Six years after its PC arrival and with the sequel out, does Aloy's first adventure still deserve your time? Re-tested on 2026 hardware.",
+       fr:"Six ans après son arrivée sur PC et avec la suite disponible, l'aventure d'Aloy mérite-t-elle encore votre temps ?",
+       es:"Seis años después de su llegada a PC y con la secuela en la calle, ¿merece la pena la primera aventura de Aloy?",
+       ja:"PC移植から6年、続編も出た今、2026年の機材で再検証した。" } },
+ { id:"gaming-pc-guide", cat:"hardware", img:IMG.gpu, date:"May 24, 2026", read:20, views:"61.8K", author:"Sarah Chen",
+   t:{ en:"How to Choose a Gaming PC in 2026: The Complete Buyer's Guide",
+       fr:"Comment choisir un PC gamer en 2026 : le guide d'achat complet",
+       es:"Cómo elegir un PC gaming en 2026: la guía de compra completa",
+       ja:"2026年ゲーミングPCの選び方：完全購入ガイド" },
+   x:{ en:"Custom or prebuilt? How much RAM? Which CPU won't bottleneck your GPU? Every decision explained in plain words, with 3 builds we'd buy.",
+       fr:"Monté ou pré-assemblé ? Combien de RAM ? Quel CPU sans brider le GPU ? Toutes les décisions expliquées simplement.",
+       es:"¿Montado o por piezas? ¿Cuánta RAM? ¿Qué CPU? Cada decisión explicada en lenguaje claro, con 3 builds que compraríamos.",
+       ja:"BTOか自作か？メモリは？CPUは？すべての判断を平易に解説し、買うべき3構成を提示。" } },
+ { id:"gta6-news", cat:"news", img:IMG.gta, hot:1, pillar:1, date:"Jun 8, 2026", read:9, views:"121.5K", author:"Marcus Webb",
+   t:{ en:"GTA VI: Everything We Know — Map, Story, Online and PC Release Window",
+       fr:"GTA VI : tout ce que l'on sait — map, histoire, online et fenêtre PC",
+       es:"GTA VI: todo lo que sabemos — mapa, historia, online y ventana de PC",
+       ja:"GTA VI 情報まとめ：マップ・ストーリー・オンライン・PC版発売時期" },
+   x:{ en:"Every confirmed fact, datamine and credible leak on GTA VI in one living hub — updated the moment something drops.",
+       fr:"Chaque fait confirmé, datamine et fuite crédible sur GTA VI dans un hub vivant — mis à jour en continu.",
+       es:"Cada hecho confirmado, datamine y filtración creíble de GTA VI en un hub vivo, actualizado al momento.",
+       ja:"確定情報・データマイニング・信頼できるリークをひとつに。随時更新。" } },
+ { id:"lol-climbing", cat:"guides", img:IMG.moba, date:"May 22, 2026", read:15, views:"47.9K", author:"Yuki Tanaka",
+   t:{ en:"How to Climb in League of Legends in 2026: Iron to Diamond, Honestly",
+       fr:"Comment monter en League of Legends en 2026 : de Fer à Diamant, honnêtement",
+       es:"Cómo subir en League of Legends en 2026: de Hierro a Diamante, con honestidad",
+       ja:"2026年版LoLランクの上げ方：IronからDiamondへ、正直に語る" },
+   x:{ en:"No smurf advice. A queue-time plan, the 3-champion pool rule and the replay routine that took our editor from Gold to Diamond.",
+       fr:"Pas de conseils de smurf. Un plan de file, la règle du pool de 3 champions et la routine de replays qui a tout changé.",
+       es:"Nada de consejos de smurf. Un plan de cola, la regla del pool de 3 campeones y la rutina de repeticiones que funcionó.",
+       ja:"スマーフの知恵は不要。キュー計画・3チャンプ・プール・リプレイ習慣を公開。" } },
+ { id:"neon-drift-review", cat:"reviews", img:IMG.racing, score:7.4, date:"May 20, 2026", read:10, views:"38.6K", author:"Marcus Webb",
+   t:{ en:"Neon Drift 2 Review: Gorgeous, Fast — and a Little Hollow",
+       fr:"Test Neon Drift 2 : magnifique, rapide — et un peu creux",
+       es:"Análisis de Neon Drift 2: precioso, rápido… y algo vacío",
+       ja:"Neon Drift 2 レビュー：美麗・高速、しかし中身は少し薄い" },
+   x:{ en:"The synthwave racer returns with rain-slicked circuits and razor drift. So why does week two feel empty?",
+       fr:"Le racer synthwave revient avec des circuits sublimes sous la pluie. Alors pourquoi la deuxième semaine sonne-t-elle creux ?",
+       es:"El racer synthwave vuelve con circuitos impresionantes bajo la lluvia. ¿Por qué la segunda semana se siente vacía?",
+       ja:"雨に濡れるネオンのコースと極上のドリフト。なのに2週目で虚しくなるのはなぜか。" } },
+ { id:"hz240-settings", cat:"guides", img:IMG.monitor, date:"May 18, 2026", read:11, views:"33.2K", author:"Sarah Chen",
+   t:{ en:"Best 240Hz Settings for Competitive Play: The Full Checklist",
+       fr:"Les meilleurs réglages 240Hz pour le compétitif : la checklist complète",
+       es:"Los mejores ajustes 240Hz para competitivo: la checklist completa",
+       ja:"競技プレイ向け240Hz最適設定：完全チェックリスト" },
+   x:{ en:"You bought the 240Hz panel — now unlock it. Monitor OSD, Windows, GPU panels and in-game configs, measured with LDAT.",
+       fr:"Vous avez acheté l'écran 240Hz — maintenant débridez-le. Menus moniteur, Windows, panneaux GPU et configs en jeu.",
+       es:"Compraste el panel de 240Hz, ahora desbloquéalo. OSD, Windows, panel de GPU y ajustes in-game, medidos con LDAT.",
+       ja:"240Hzモニターを真に解放する。OSD・Windows・GPU・ゲーム内設定までLDAT実測。" } },
+ { id:"starfall-hands-on", cat:"games", img:IMG.space, date:"Jun 1, 2026", read:13, views:"42.7K", author:"Alex Moreau",
+   t:{ en:"Starfall Protocol Hands-On: 10 Hours With 2026's Most Ambitious RPG",
+       fr:"Preview Starfall Protocol : 10 heures avec le RPG le plus ambitieux de 2026",
+       es:"Avance de Starfall Protocol: 10 horas con el RPG más ambicioso de 2026",
+       ja:"Starfall Protocol 先行プレイ：2026年最も野心的なRPGと10時間" },
+   x:{ en:"Seamless planet landings, a simulation that remembers your crimes across systems — and the seams where ambition shows.",
+       fr:"Atterrissages sans chargement, une simulation qui se souvient de vos crimes — et les coutures où l'ambition craque.",
+       es:"Aterrizajes sin cargas, una simulación que recuerda tus crímenes… y las costuras donde la ambición se muestra.",
+       ja:"シームレスな着陸、罪を覚えるシミュレーション。そして野望の綻び。" } },
+ { id:"gta-online-bonuses", cat:"news", img:IMG.gta, date:"Jun 7, 2026", read:5, views:"29.4K", author:"Marcus Webb",
+   t:{ en:"GTA Online: Double Money Week Plus a New Heist Teased for March",
+       fr:"GTA Online : semaine à double gain et nouveau braquage teasé pour mars",
+       es:"GTA Online: semana de doble dinero y nuevo golpe anunciado para marzo",
+       ja:"GTAオンライン：2倍ウィーク開催、新強盗もティーザー公開" },
+   x:{ en:"Double GTA$ on every contact mission, triple on the new import-export routes — plus a 14-second teaser that set dataminers on fire.",
+       fr:"Double GTA$ sur les missions de contact, triple sur les routes import-export — et un teaser de 14 secondes qui enflamme le web.",
+       es:"Doble GTA$ en misiones de contacto, triple en rutas de importación, y un teaser de 14 segundos que enloquece a los dataminers.",
+       ja:"コンタクトミッションで2倍、新輸出入ルートで3倍。データマイナー騒然のティーザーも。" } },
+ { id:"worlds-2026", cat:"games", img:IMG.esport, date:"Jun 5, 2026", read:8, views:"76.3K", author:"Yuki Tanaka",
+   t:{ en:"Worlds 2026 Finals Peak at 8.4M Viewers, Shattering Every Record",
+       fr:"La finale des Worlds 2026 culmine à 8,4M de spectateurs, tous records battus",
+       es:"La final de Worlds 2026 alcanza 8,4M de espectadores y rompe todos los récords",
+       ja:"Worlds 2026決勝、同時視聴840万人で全記録を更新" },
+   x:{ en:"A five-game thriller, a reverse sweep that never was, and an audience that dwarfs every esports event before it.",
+       fr:"Un thriller en cinq manches, une remontée qui n'a pas eu lieu, et une audience qui écrase tous les records.",
+       es:"Un thriller a cinco partidas, una remontada que no fue, y una audiencia que aplasta cualquier evento anterior.",
+       ja:"5ゲームの熱戦、叶わなかった逆転劇。そして全記録を更新した視聴者数。" } },
+ { id:"ps-plus-march", cat:"news", img:IMG.horizon, date:"Jun 3, 2026", read:6, views:"51.2K", author:"Alex Moreau",
+   t:{ en:"PS Plus March 2026 Lineup Leaks 48 Hours Early — And It's Loaded",
+       fr:"Le lineup PS Plus de mars 2026 fuite 48h en avance — et il est chargé",
+       es:"Se filtra el lineup de PS Plus de marzo 2026 con 48h de antelación — y viene cargado",
+       ja:"PS Plus 2026年3月ラインナップが48時間前にリーク — しかも豪華" },
+   x:{ en:"A retailer listing beat Sony's announcement: three games, one genuine banger and the return of a cult classic. What's confirmed and what's not.",
+       fr:"Un listing retailer a devancé Sony : trois jeux, un vrai banger et le retour d'un classique culte. Ce qui est confirmé ou non.",
+       es:"Una lista de tienda se adelantó a Sony: tres juegos, un bombazo y el regreso de un clásico de culto. Qué es oficial y qué no.",
+       ja:"小売店のリストがSonyの発表を先取り。3タイトル、本命1本、名作の復活。" } },
+ { id:"steam-deck-2", cat:"news", img:IMG.gpu, date:"May 29, 2026", read:7, views:"44.8K", author:"Sarah Chen",
+   t:{ en:"Steam Deck 2 Rumors: OLED at 90Hz, RDNA 5 — and a 2027 Problem",
+       fr:"Rumeurs Steam Deck 2 : OLED 90Hz, RDNA 5 — et le problème de 2027",
+       es:"Rumores de Steam Deck 2: OLED a 90Hz, RDNA 5… y el problema de 2027",
+       ja:"Steam Deck 2 噂まとめ：90Hz OLED、RDNA 5、そして2027年の問題" },
+   x:{ en:"Supply-chain whispers, a Valve patent and a very talkative APU listing: everything credible on Steam Deck 2, sorted by probability.",
+       fr:"Murmures de supply chain, un brevet Valve et un listing APU bavard : tout ce qui est crédible, classé par probabilité.",
+       es:"Susurros de la cadena de suministro, una patente de Valve y una APU muy habladora: todo lo creíble, clasificado por probabilidad.",
+       ja:"サプライチェーンの噂、Valveの特許、おしゃべりなAPU。確度別に整理した。" } },
+];
+const HERO = ["gta6-review","rtx-5080-review","top-open-world-2026"];
+const TREND = ["gta6-review","rtx-5080-review","best-gpus-2026","minecraft-castle","worlds-2026"];
+const TICKER = [
+  "GTA VI Online beta invites reportedly going out this week",
+  "RTX 5080 Ti spotted in three retailer listings",
+  "Worlds 2026 finals peak at 8.4M concurrent viewers",
+  "Starfall Protocol crosses 5M wishlists before launch",
+  "New 240Hz OLED panels drop to $599 — our pick updated",
+  "PlayStation State of Play rumored for June 19",
+];
+
+/* ---------- helpers ---------- */
+let lang = localStorage.getItem("pg-lang") || "en";
+if (!["en","fr","es","ja"].includes(lang)) lang = "en";
+const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+const $ = (s) => document.querySelector(s);
+const byId = (id) => ART.find((a) => a.id === id);
+const fmtViews = (v) => v;
+
+function scoreColor(s){ return s >= 9 ? "#3DDC97" : s >= 8 ? "#00D2FF" : s >= 7 ? "#FFC145" : "#FF3366"; }
+
+/* ---------- scramble ---------- */
+function scramble(el, text){
+  if (REDUCED){ el.textContent = text; return; }
+  const chars = "#/<>*+=0123456789";
+  let frame = 0; const total = Math.max(18, Math.min(30, text.length));
+  cancelAnimationFrame(el._raf);
+  const tick = () => {
+    frame++;
+    const reveal = Math.floor((frame / total) * text.length * 1.2);
+    if (reveal >= text.length){ el.textContent = text; return; }
+    el.textContent = text.split("").map((c,i)=> c===" " ? " " : (i<reveal ? c : chars[Math.floor(Math.random()*chars.length)])).join("");
+    el._raf = requestAnimationFrame(tick);
+  };
+  el._raf = requestAnimationFrame(tick);
+}
+
+/* ---------- render: i18n static ---------- */
+function renderStatic(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  $("#langLabel").textContent = LANGS.find(l=>l.code===lang).label;
+  $("#guideTitle").textContent = t("guideTitle");
+}
+
+/* ---------- render: ticker ---------- */
+function renderTicker(){
+  const items = TICKER.map(x=>`<span class="item"><b>${x}</b></span>`).join("");
+  $("#tickerTrack").innerHTML = items + items;
+}
+
+/* ---------- render: hero ---------- */
+function renderHero(){
+  $("#hero").innerHTML = HERO.map((id,i)=>{
+    const a = byId(id);
+    return `<div class="slide${i===0?" on":""}" data-id="${id}">
+      <img src="${a.img}" alt="${a.t[lang]}" />
+      <div class="veil"></div>
+      <div class="inner"><div class="wrap">
+        <span class="tag" style="background:${CAT_COLOR[a.cat]}">${t("nav_"+a.cat)}</span>
+        ${a.pillar?`<span class="tag" style="background:transparent;box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold);margin-left:8px">◆ ${t("pillar")}</span>`:""}
+        <h2 class="heroTitle">${a.t[lang]}</h2>
+        <p>${a.x[lang]}</p>
+        <div class="meta"><span>${t("by")} <b>${a.author}</b></span><span>·</span><span>${a.date}</span><span>·</span><span>${a.read} ${t("minRead")}</span>
+        ${a.score?`<span>·</span><span><b style="color:${scoreColor(a.score)}">${a.score.toFixed(1)} / 10</b></span>`:""}</div>
+      </div></div>
+    </div>`;
+  }).join("");
+  $("#slideTotal").textContent = String(HERO.length).padStart(2,"0");
+  bindHero();
+}
+
+/* ---------- carousel ---------- */
+let slide = 0, heroTimer = null;
+function goSlide(n){
+  const slides = document.querySelectorAll(".slide");
+  slide = (n + slides.length) % slides.length;
+  slides.forEach((s,i)=>s.classList.toggle("on", i===slide));
+  $("#slideNow").textContent = String(slide+1).padStart(2,"0");
+  const h = document.querySelector(".slide.on .heroTitle");
+  if (h) scramble(h, byId(HERO[slide]).t[lang]);
+  restartProg();
+}
+function restartProg(){
+  const bar = $("#progBar");
+  bar.style.animation = "none"; void bar.offsetWidth;
+  if (!REDUCED) bar.style.animation = "prog 6.5s linear forwards";
+  else bar.style.width = "100%";
+  clearInterval(heroTimer);
+  if (!REDUCED) heroTimer = setInterval(()=>goSlide(slide+1), 6500);
+}
+function bindHero(){
+  $("#prevSlide").onclick = ()=>goSlide(slide-1);
+  $("#nextSlide").onclick = ()=>goSlide(slide+1);
+  $("#hero").onmouseenter = ()=>{ clearInterval(heroTimer); const b=$("#progBar"); b.style.animationPlayState="paused"; };
+  $("#hero").onmouseleave = ()=>{ const b=$("#progBar"); b.style.animationPlayState="running"; if(!REDUCED) heroTimer=setInterval(()=>goSlide(slide+1),6500); };
+  document.querySelectorAll(".slide").forEach(s=>s.onclick = ()=>openModal(s.dataset.id));
+}
+if (!document.getElementById("kbStyle")){
+  const st = document.createElement("style"); st.id="kbStyle";
+  st.textContent = "@keyframes prog{from{width:0}to{width:100%}}";
+  document.head.appendChild(st);
+}
+
+/* ---------- render: trending ---------- */
+function renderTrend(){
+  $("#trendGrid").innerHTML = TREND.map((id,i)=>{
+    const a = byId(id);
+    return `<div class="titem rv" data-id="${id}">
+      <span class="n">${String(i+1).padStart(2,"0")}</span>
+      <div><h3>${a.t[lang]}</h3><p class="c" style="color:${CAT_COLOR[a.cat]}">${t("nav_"+a.cat)} · ${fmtViews(a.views)}</p></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".titem").forEach(el=>el.onclick=()=>openModal(el.dataset.id));
+}
+
+/* ---------- render: tabs + grid ---------- */
+let activeTab = "all", query = "";
+function renderTabs(){
+  const cats = ["all","news","games","hardware","guides","reviews"];
+  $("#tabs").innerHTML = cats.map(c=>`<button data-tab="${c}" class="${c===activeTab?"on":""}">${c==="all"?t("all"):t("nav_"+c)}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{ activeTab=b.dataset.tab; renderTabs(); renderGrid(); });
+}
+function cardHTML(a){
+  return `<article class="card" data-id="${a.id}">
+    <div class="img">
+      <img src="${a.img}" alt="${a.t[lang]}" loading="lazy" />
+      <span class="tag" style="background:${CAT_COLOR[a.cat]}">${t("nav_"+a.cat)}</span>
+      ${a.score?`<span class="score" style="color:${scoreColor(a.score)};border-color:${scoreColor(a.score)}">${a.score.toFixed(1)}</span>`:""}
+    </div>
+    <div class="body">
+      <h3>${a.t[lang]}</h3>
+      <p class="x">${a.x[lang]}</p>
+      <div class="meta">
+        ${a.hot?`<span class="hotdot"><i></i>${t("hot")}</span><span class="sep">·</span>`:""}
+        <span>${a.date}</span><span class="sep">·</span><span>${a.read} ${t("minRead")}</span>
+      </div>
+    </div>
+  </article>`;
+}
+function renderGrid(){
+  const q = query.trim().toLowerCase();
+  const list = ART.filter(a=>(activeTab==="all"||a.cat===activeTab) &&
+    (!q || a.t[lang].toLowerCase().includes(q) || a.t.en.toLowerCase().includes(q) || a.x[lang].toLowerCase().includes(q)));
+  $("#articleGrid").innerHTML = list.map(cardHTML).join("");
+  $("#noResult").hidden = list.length !== 0;
+  document.querySelectorAll("#articleGrid .card").forEach(c=>c.onclick=()=>openModal(c.dataset.id));
+  observeReveals();
+}
+
+/* ---------- render: lab ---------- */
+function renderLab(){
+  const main = byId("best-gpus-2026");
+  const side = ["rtx-5080-review","gaming-pc-guide"];
+  $("#labGrid").innerHTML = `
+    <div class="lab-main" data-id="${main.id}">
+      <img src="${main.img}" alt="${main.t[lang]}" />
+      <div class="veil"></div>
+      <div class="in">
+        <span class="tag" style="background:var(--neon)">${t("nav_hardware")}</span>
+        <span class="tag" style="background:transparent;box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold);margin-left:8px">◆ ${t("pillar")}</span>
+        <h3>${main.t[lang]}</h3>
+        <p>${main.x[lang]}</p>
+        <div style="margin-top:14px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);font-family:Oswald;font-weight:600">${t("by")} ${main.author} · ${main.date} · ${main.read} ${t("minRead")}</div>
+      </div>
+    </div>
+    <div class="lab-side">${side.map(id=>{ const a=byId(id); return `
+      <div class="mini" data-id="${a.id}">
+        <img src="${a.img}" alt="${a.t[lang]}" loading="lazy" />
+        <div>
+          <h3>${a.t[lang]}</h3>
+          <div class="meta">${a.score?`<b style="color:${scoreColor(a.score)}">${a.score.toFixed(1)}/10</b> · `:""}${a.read} ${t("minRead")}</div>
+        </div>
+      </div>`; }).join("")}
+    </div>`;
+  document.querySelectorAll("#labGrid [data-id]").forEach(el=>el.onclick=()=>openModal(el.dataset.id));
+}
+
+/* ---------- render: guides (checklist + FAQ) ---------- */
+function renderGuides(){
+  const checks = [1,2,3,4,5].map(i=>`<li data-i="${i}"><span class="box"></span><span>${t("check"+i)}</span></li>`);
+  $("#checkList").innerHTML = checks.join("");
+  document.querySelectorAll("#checkList li").forEach(li=>li.onclick=()=>li.classList.toggle("done"));
+  const faqs = [1,2,3].map(i=>`
+    <div class="item">
+      <button class="q" aria-expanded="false"><span>${t("faq"+i+"q")}</span><span class="chev">›</span></button>
+      <div class="a"><p>${t("faq"+i+"a")}</p></div>
+    </div>`).join("");
+  $("#faqBox").innerHTML = faqs;
+  document.querySelectorAll("#faqBox .item").forEach(item=>{
+    const q = item.querySelector(".q"), a = item.querySelector(".a");
+    q.onclick = ()=>{
+      const open = item.classList.toggle("open");
+      q.setAttribute("aria-expanded", open);
+      a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
+    };
+  });
+}
+
+/* ---------- render: category banners ---------- */
+function renderCats(){
+  const cats = ["news","games","hardware","guides","reviews"];
+  $("#catGrid").innerHTML = cats.map(c=>{
+    const n = ART.filter(a=>a.cat===c).length;
+    return `<div class="catcard rv" data-cat="${c}" style="color:${CAT_COLOR[c]}">
+      <h3>${t("nav_"+c)}</h3>
+      <p>${t("cat"+c.charAt(0).toUpperCase()+c.slice(1))}</p>
+      <p class="go">${n} ${t("nav_"+c).toLowerCase()} →</p>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".catcard").forEach(el=>el.onclick=()=>{
+    activeTab = el.dataset.cat; renderTabs(); renderGrid();
+    document.getElementById("news").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  });
+}
+
+/* ---------- modal ---------- */
+function openModal(id){
+  const a = byId(id); if(!a) return;
+  $("#mImg").src = a.img; $("#mImg").alt = a.t[lang];
+  const tag = $("#mTag"); tag.textContent = t("nav_"+a.cat); tag.style.background = CAT_COLOR[a.cat];
+  $("#mTitle").textContent = a.t[lang];
+  $("#mX").textContent = a.x[lang];
+  $("#mMeta").innerHTML = `<span>${t("by")} <b style="color:var(--paper)">${a.author}</b></span><span>·</span><span>${a.date}</span><span>·</span><span>${a.read} ${t("minRead")}</span><span>·</span><span>${fmtViews(a.views)} ${t("views")}</span>${a.score?`<span>·</span><span><b style="color:${scoreColor(a.score)}">PUNCH SCORE ${a.score.toFixed(1)}/10</b></span>`:""}`;
+  $("#mNote").innerHTML = `⚡ <b>${t("nav_"+a.cat)}</b> — ${t("modalNote")}`;
+  $("#modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(){ $("#modal").classList.remove("open"); document.body.style.overflow = ""; }
+$("#mClose").onclick = closeModal;
+$("#modal").onclick = (e)=>{ if(e.target.id==="modal") closeModal(); };
+document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closeModal(); });
+
+/* ---------- language ---------- */
+function renderLangMenu(){
+  $("#langMenu").innerHTML = LANGS.map(l=>`<li><button role="menuitem" data-l="${l.code}" class="${l.code===lang?"on":""}"><span>${l.label}</span><span>${l.native}</span></button></li>`).join("");
+  document.querySelectorAll("#langMenu button").forEach(b=>b.onclick=()=>{
+    lang = b.dataset.l; localStorage.setItem("pg-lang", lang);
+    $("#langBox").classList.remove("open");
+    renderAll();
+  });
+}
+$("#langBtn").onclick = (e)=>{ e.stopPropagation(); const o=$("#langBox").classList.toggle("open"); $("#langBtn").setAttribute("aria-expanded",o); };
+document.addEventListener("click",()=>$("#langBox").classList.remove("open"));
+
+/* ---------- search ---------- */
+$("#searchInput").addEventListener("input",(e)=>{
+  query = e.target.value; activeTab = "all"; renderTabs(); renderGrid();
+});
+
+/* ---------- mobile menu ---------- */
+$("#burger").onclick = ()=>{
+  const open = $("#mobileMenu").classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded", open);
+};
+document.querySelectorAll("#mobileMenu a").forEach(a=>a.onclick=()=>$("#mobileMenu").classList.remove("open"));
+
+/* ---------- forms ---------- */
+$("#nlForm").addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const em = $("#nlEmail");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){ em.focus(); return; }
+  $("#nlForm").innerHTML = `<span class="ok">✓ ${t("subscribed")}</span>`;
+});
+$("#cForm").addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const ok = $("#cName").value.trim().length>=2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#cEmail").value)
+    && $("#cSubject").value.trim().length>=3 && $("#cMsg").value.trim().length>=20;
+  ["#cName","#cEmail","#cSubject","#cMsg"].forEach(s=>$(s).classList.remove("err"));
+  if(!ok){
+    $("#cErr").textContent = t("errForm"); $("#cErr").hidden = false;
+    if($("#cName").value.trim().length<2) $("#cName").classList.add("err");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#cEmail").value)) $("#cEmail").classList.add("err");
+    if($("#cSubject").value.trim().length<3) $("#cSubject").classList.add("err");
+    if($("#cMsg").value.trim().length<20) $("#cMsg").classList.add("err");
+    return;
+  }
+  $("#cErr").hidden = true; $("#cOk").hidden = false;
+  setTimeout(()=>$("#cForm").reset(), 300);
+});
+
+/* ---------- reveal on scroll ---------- */
+let io;
+function observeReveals(){
+  if (REDUCED){ document.querySelectorAll(".rv").forEach(el=>el.classList.add("in")); return; }
+  if (!io) io = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{ threshold:.12 });
+  document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+}
+
+/* ---------- back to top ---------- */
+window.addEventListener("scroll",()=>$("#btt").classList.toggle("show", window.scrollY>700),{passive:true});
+$("#btt").onclick = ()=>window.scrollTo({top:0, behavior: REDUCED?"auto":"smooth"});
+
+/* ---------- boot ---------- */
+function renderAll(){
+  renderStatic(); renderTicker(); renderHero(); renderTrend(); renderTabs(); renderGrid();
+  renderLab(); renderGuides(); renderCats(); renderLangMenu(); observeReveals();
+  goSlide(slide);
+}
+renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+═══════════════════════════════════════════════════════════════
+  PUNCHGAMER — LIVRABLE PORTABLE (page HTML autonome)
+  Dossier : PROJET / BLOG PUNCHGAMER
+═══════════════════════════════════════════════════════════════
+
+CONTENU DU DOSSIER
+──────────────────
+  index.html    Le blog complet en UNE seule page HTML autonome.
+                Aucune installation, aucun build : double-cliquez
+                sur le fichier, il s'ouvre dans votre navigateur.
+  _headers      En-têtes de sécurité pour Cloudflare Pages.
+  _redirects    Fallback SPA pour Cloudflare Pages / Netlify.
+  robots.txt    Autorisation des moteurs de recherche.
+  LIRE-MOI.txt  Ce fichier.
+
+COMMENT L'OUVRIR
+────────────────
+  1. Double-cliquer sur index.html  →  le blog s'affiche.
+  2. Une connexion internet est requise pour les polices
+     (Oswald / Inter) et les visuels — le reste fonctionne hors
+     ligne (logique, styles et contenus sont intégrés au fichier).
+
+CE QUE CONTIENT LA PAGE
+───────────────────────
+  • Identité complète : fond Deep Slate #141622, Punch Red #FF3366,
+    Neon Blue #00D2FF, titres Oswald condensés, corps Inter.
+  • Sélecteur multilingue EN / FR / ES / JP (mémorisé) : toute
+    l'interface, les 16 titres et les 16 chapôs sont traduits.
+  • Barre de catégories façon Gamepur : News · Games · Hardware ·
+    Guides · Reviews (+ About), soulignement oblique animé.
+  • Carrousel hero (bannières 16:9, effet Ken Burns, titres à
+    effet "décodage", auto-avance avec barre de progression).
+  • Fil d'actualité défilant (LIVE), tendances numérotées,
+    grille des 16 articles filtrable par catégorie, recherche
+    instantanée, fiches articles en fenêtre modale.
+  • Sections Labo Hardware, Guides (checklist interactive +
+    FAQ accordéon), bannières de rubriques, statistiques,
+    newsletter et formulaire de contact validés.
+  • Accessibilité : respect de prefers-reduced-motion, ARIA sur
+    les menus/dialogues, focus visibles.
+
+DIFFÉRENCE AVEC LA VERSION COMPLÈTE
+───────────────────────────────────
+  Cette page est l'édition "portable" : l'accueil complet du blog.
+  La version intégrale (pages articles détaillées avec protocole
+  de test, configuration du banc, sommaire cliquable, liens
+  affiliés rel="nofollow sponsored", plan éditorial, pages
+  légales…) est l'application React située à la racine du projet :
+
+      npm install
+      npm run build      →  site complet dans dist/
+      npm run dev        →  prévisualisation locale
+
+PUBLIER CE DOSSIER SUR CLOUDFLARE PAGES
+───────────────────────────────────────
+  Ce dossier est directement déployable tel quel :
+
+      npm install -g wrangler
+      wrangler login
+      wrangler pages project create punchgamer --production-branch main
+      wrangler pages deploy .        (depuis ce dossier)
+
+  → le site est en ligne sur https://punchgamer.pages.dev
+
+SAUVEGARDE SUR GITHUB
+─────────────────────
+      git init
+      git add .
+      git commit -m "PunchGamer : blog gaming (édition portable HTML)"
+      git branch -M main
+      git remote add origin https://github.com/VOTRE_USER/punchgamer-blog.git
+      git push -u origin main
+
+═══════════════════════════════════════════════════════════════
+  © 2026 PunchGamer — indépendant depuis le premier jour
+═══════════════════════════════════════════════════════════════
