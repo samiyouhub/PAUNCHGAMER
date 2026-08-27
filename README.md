@@ -1,2 +1,2 @@
 # PAUNCHGAMER
-Blog Gaming Design Inspirant
+Blog Gaming 
