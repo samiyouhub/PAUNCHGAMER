@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Note: l'app utilise un routage par hash (#/reviews/...).
+# Pour un SEO de production, passer en history routing + prerender (voir DEPLOY.md).

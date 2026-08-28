@@ -1,0 +1,2 @@
+# Fallback SPA : toute route inconnue renvoie vers index.html
+/* /index.html 200

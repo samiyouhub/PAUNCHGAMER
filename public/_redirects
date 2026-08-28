@@ -1,0 +1,3 @@
+# Fallback SPA : toute route inconnue renvoie vers l'app
+# (le routage interne est en hash, donc aucun chemin serveur n'est requis)
+/* /index.html 200

@@ -1,0 +1,14 @@
+# Cloudflare Pages — security headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Hashed Vite assets — long-term immutable cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML always fresh (SPA)
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
